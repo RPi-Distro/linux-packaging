@@ -62,14 +62,14 @@ fi
 
 CURRENT=$(dpkg-parsechangelog -SVersion)
 
-# In --beta, the local trixie-beta-base tracks the last released trixie,
-# not previously-published betas, so without consulting trixie-beta we'd
+# In --beta, the local bookworm-beta-base tracks the last released bookworm,
+# not previously-published betas, so without consulting bookworm-beta we'd
 # bump to the same version twice for back-to-back beta builds that
 # share a KVER.
 if [ -n "$BETA" ]; then
-  git fetch origin pios/trixie-beta 2>/dev/null || true
-  if git rev-parse --verify origin/pios/trixie-beta >/dev/null 2>&1; then
-    PUBLISHED=$(git show origin/pios/trixie-beta:debian/changelog 2>/dev/null \
+  git fetch origin pios/bookworm-beta 2>/dev/null || true
+  if git rev-parse --verify origin/pios/bookworm-beta >/dev/null 2>&1; then
+    PUBLISHED=$(git show origin/pios/bookworm-beta:debian/changelog 2>/dev/null \
                 | sed -nE '1s/^[^ ]+ \(([^)]+)\).*/\1/p')
     if [ -n "$PUBLISHED" ] && dpkg --compare-versions "$PUBLISHED" gt "$CURRENT"; then
       CURRENT="$PUBLISHED"
