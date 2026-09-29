@@ -36,6 +36,9 @@ orig:
     variables:
       - $CI_COMMIT_TAG != null
   artifacts:
+    expire_in: 1 week
+    paths:
+      - orig-tarball
     reports:
       dotenv: shas.env
   script:
@@ -81,15 +84,16 @@ orig:
     - mkdir orig
     - find .. -maxdepth 1 -name '*.orig.tar.*' ! \( -name '*.asc' -o -name '*.sig' -o -name '*.sign' \) -exec mv {} orig/ \;
 
+    # The cache is local to each runner slot, so build source may not see
+    # it; hand this version's tarball over as an artifact instead
+    - upstream_version=$(dpkg-parsechangelog -SVersion | sed 's/^[0-9]*://; s/-[^-]*$//')
+    - mkdir orig-tarball
+    - cp orig/$(dpkg-parsechangelog -SSource)_${upstream_version}.orig.tar.* orig-tarball/
+
 # Our modified build jobs
 
 build source:
   timeout: 3 hours
-  cache:
-    - key: "orig-${RELEASE}"
-      paths:
-        - orig
-      policy: pull
   needs:
     - job: orig
   extends:
@@ -104,12 +108,8 @@ build source:
     - !reference [.build-before-script]
     - !reference [.build-script-setup-environment]
 
-    # Move orig tarball cache
-    - |
-      if [ -d orig ]; then
-          mv orig/* ${BUILD_DIR}/
-          rmdir orig
-      fi
+    # Move orig tarball from the orig job's artifacts
+    - mv orig-tarball/* ${BUILD_DIR}/
 
     # Install dependencies of gencontrol.py and debian/rules orig
     - apt-get update
