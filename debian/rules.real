@@ -239,6 +239,13 @@ endif
 		cmd_symlink= \
 		INSTALL_MOD_PATH='$(CURDIR)/$(OUTPUT_DIR_DBG)'
 
+# List the source files and headers this flavour compiled, so kernel CVEs in
+# code it does not build can be marked not affected (VEX).  Ships beside
+# modules.order; -T1 keeps the xz output reproducible.
+	debian/bin/rpi/compiled-files '$(DIR)' '$(SOURCE_DIR)' \
+		> '$(OUTPUT_DIR)/lib/modules/$(REAL_VERSION)/compiled-files'
+	xz -f -9 -T1 '$(OUTPUT_DIR)/lib/modules/$(REAL_VERSION)/compiled-files'
+
 	@$(stamp)
 
 $(STAMPS_DIR)/build-doc: DIR=$(BUILD_DIR)/build-doc
