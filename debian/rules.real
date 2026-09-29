@@ -174,6 +174,7 @@ $(STAMPS_DIR)/build_$(ARCH)_$(FEATURESET)_$(FLAVOUR):
 	@$(stamp)
 
 $(STAMPS_DIR)/install_$(ARCH)_$(FEATURESET)_$(FLAVOUR): REAL_VERSION = $(ABINAME)$(LOCALVERSION)
+$(STAMPS_DIR)/install_$(ARCH)_$(FEATURESET)_$(FLAVOUR): SOURCE_DIR=$(BUILD_DIR)/source_$(FEATURESET)
 $(STAMPS_DIR)/install_$(ARCH)_$(FEATURESET)_$(FLAVOUR): DIR=$(BUILD_DIR)/build_$(ARCH)_$(FEATURESET)_$(FLAVOUR)
 $(STAMPS_DIR)/install_$(ARCH)_$(FEATURESET)_$(FLAVOUR): INSTALL_DIR=$(BUILD_DIR)/install_$(ARCH)_$(FEATURESET)_$(FLAVOUR)
 $(STAMPS_DIR)/install_$(ARCH)_$(FEATURESET)_$(FLAVOUR): DT_INSTALL_DIR = $(INSTALL_DIR)/usr/lib/linux-image-$(REAL_VERSION)
@@ -191,6 +192,14 @@ ifneq ($(filter arm64 armel armhf mipsel mips64el mipsr6 mipsr6el mips64r6 mips6
 endif
 	rm -f $(INSTALL_DIR)/lib/modules/$(REAL_VERSION)/build
 	rm -f $(INSTALL_DIR)/lib/modules/$(REAL_VERSION)/source
+
+# List the source files and headers this flavour compiled, so kernel CVEs in
+# code it does not build can be marked not affected (VEX).  Ships beside
+# modules.order; -T1 keeps the xz output reproducible.
+	debian/bin/rpi/compiled-files '$(DIR)' '$(SOURCE_DIR)' \
+		> '$(INSTALL_DIR)/lib/modules/$(REAL_VERSION)/compiled-files'
+	xz -f -9 -T1 '$(INSTALL_DIR)/lib/modules/$(REAL_VERSION)/compiled-files'
+
 	@$(stamp)
 
 $(STAMPS_DIR)/build-doc: DIR=$(BUILD_DIR)/build-doc
