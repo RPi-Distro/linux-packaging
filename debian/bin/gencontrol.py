@@ -419,7 +419,15 @@ linux-signed-{vars['arch']} (@signedtemplate_sourceversion@) {dist}; urgency={ur
                     desc.append(config.description.long[part])
                     desc.append_short(config.description.short[part])
 
-        packages_headers[0].depends.merge([relation_c_compiler_host])
+        # Allow a cross compiler, e.g. for a 64-bit kernel with 32-bit userland
+        gnutype = config.build.compiler_gnutype or config.defs_debianarch.gnutype
+        relation_c_compiler_cross = PackageRelationEntry(
+            relation_c_compiler,
+            name=f'{relation_c_compiler.name}-{gnutype.replace("_", "-")}',
+        )
+        packages_headers[0].depends.merge(
+            PackageRelationGroup([relation_c_compiler_host, relation_c_compiler_cross])
+        )
         packages_own.extend(packages_image)
         packages_own.extend(packages_headers)
 

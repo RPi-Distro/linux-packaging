@@ -11,6 +11,8 @@ Build-Depends:
 # used by upstream to build genksyms, kconfig, and perf
  bison,
  flex,
+# used to lay out the device ID structures of 64-bit kernels for modpost
+ gcc-aarch64-linux-gnu [armhf],
 Depends: ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}, pahole
 Multi-Arch: foreign
 Description: Kbuild infrastructure for Linux @abiname@

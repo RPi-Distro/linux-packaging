@@ -11,9 +11,18 @@ modpost.real-$(TYPE): file2alias.real-$(TYPE).o modpost.real-$(TYPE).o sumversio
 %.real-$(TYPE).o: $(SOURCEDIR)/%.c real-$(TYPE)/devicetable-offsets.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c -o $@ $<
 
+OFFSETS_CC = $(CC)
+# Pointers and longs are 32-bit on armhf, so lay out the structures for
+# 64-bit kernels with the arm64 compiler
+ifeq ($(DEB_HOST_ARCH),armhf)
+ifneq ($(filter %-64,$(TYPE)),)
+OFFSETS_CC = aarch64-linux-gnu-gcc
+endif
+endif
+
 real-$(TYPE)/devicetable-offsets.s: $(SOURCEDIR)/devicetable-offsets.c
 	mkdir -p real-$(TYPE)
-	$(CC) -include $(wrapperdir)/real-$(TYPE)/types.h $(CFLAGS) $(CPPFLAGS) -nostdinc -I$(top_srcdir)/include -S -o $@ $<
+	$(OFFSETS_CC) -include $(wrapperdir)/real-$(TYPE)/types.h $(CFLAGS) $(CPPFLAGS) -nostdinc -I$(top_srcdir)/include -S -o $@ $<
 
 real-$(TYPE)/devicetable-offsets.h: real-$(TYPE)/devicetable-offsets.s
 	echo >$@ "#define __DEVICEVTABLE_OFFSETS_H__"
