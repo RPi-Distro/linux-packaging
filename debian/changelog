@@ -1,3 +1,16 @@
+linux (1:6.18.60-1+rpt1) trixie; urgency=medium
+
+  * Raspberry Pi OS release
+  * d/rules.real: ship the list of compiled source files with each image
+  * salsa-ci: pass the orig tarball to build source as an artifact
+  * Fix building modules for the 64-bit kernel with 32-bit userland
+  * rpi/genconfigs: sort and compare in the C locale
+  * Update Raspberry Pi patch
+  * Update debian/config
+  * Linux commit: 0b41724521c9adf5399409d02aece6c1df0a4432
+
+ -- Serge Schneider <serge@raspberrypi.com>  Tue, 03 Nov 2026 15:04:49 +0000
+
 linux (1:6.18.50-1+rpt1) trixie; urgency=medium
 
   * Raspberry Pi OS release
