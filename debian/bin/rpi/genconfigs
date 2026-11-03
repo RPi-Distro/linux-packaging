@@ -1,5 +1,7 @@
 #!/bin/bash -e
 
+export LC_ALL=C
+
 defconfigs=(
   arch/arm/configs/bcmrpi_defconfig
   arch/arm/configs/bcm2709_defconfig
