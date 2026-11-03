@@ -3798,7 +3798,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  BROADCOM BCM47XX MIPS ARCHITECTURE
  M:	Hauke Mehrtens <hauke@hauke-m.de>
  M:	Rafał Miłecki <zajec5@gmail.com>
-@@ -14060,6 +14092,7 @@ MAXLINEAR ETHERNET PHY DRIVER
+@@ -14061,6 +14093,7 @@ MAXLINEAR ETHERNET PHY DRIVER
  M:	Xu Liang <lxu@maxlinear.com>
  L:	netdev@vger.kernel.org
  S:	Supported
@@ -3806,7 +3806,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F:	drivers/net/phy/mxl-gpy.c
  
  MCAN MMIO DEVICE DRIVER
-@@ -19324,6 +19357,22 @@ L:	linux-edac@vger.kernel.org
+@@ -19325,6 +19358,22 @@ L:	linux-edac@vger.kernel.org
  S:	Maintained
  F:	drivers/ras/amd/fmpm.c
  
@@ -3829,7 +3829,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  RASPBERRY PI PISP BACK END
  M:	Jacopo Mondi <jacopo.mondi@ideasonboard.com>
  L:	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
-@@ -20031,6 +20080,13 @@ S:	Supported
+@@ -20032,6 +20081,13 @@ S:	Supported
  F:	drivers/iio/light/rohm-bu27008.c
  F:	drivers/iio/light/rohm-bu27034.c
  
@@ -3843,7 +3843,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  ROHM MULTIFUNCTION BD9571MWV-M PMIC DEVICE DRIVERS
  M:	Marek Vasut <marek.vasut+renesas@gmail.com>
  L:	linux-kernel@vger.kernel.org
-@@ -21551,6 +21607,39 @@ T:	git git://linuxtv.org/media.git
+@@ -21552,6 +21608,39 @@ T:	git git://linuxtv.org/media.git
  F:	Documentation/devicetree/bindings/media/i2c/sony,imx415.yaml
  F:	drivers/media/i2c/imx415.c
  
@@ -56615,7 +56615,7 @@ diff --git a/arch/arm/vfp/vfpmodule.c b/arch/arm/vfp/vfpmodule.c
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
 --- a/arch/arm64/Kconfig
 +++ b/arch/arm64/Kconfig
-@@ -130,7 +130,8 @@ config ARM64
+@@ -132,7 +132,8 @@ config ARM64
  	select CRC32
  	select DCACHE_WORD_ACCESS
  	select DYNAMIC_FTRACE if FUNCTION_TRACER
@@ -57332,7 +57332,7 @@ diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/
  	};
  
  	sd_io_1v8_reg: sd-io-1v8-reg {
-@@ -44,6 +64,120 @@ sd_vcc_reg: sd-vcc-reg {
+@@ -44,6 +64,121 @@ sd_vcc_reg: sd-vcc-reg {
  		enable-active-high;
  		gpios = <&gio_aon 4 GPIO_ACTIVE_HIGH>;
  	};
@@ -57449,11 +57449,12 @@ diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/
 +		brcm,powerdown-enable;
 +		eee-broken-1000t;
 +		eee-broken-100tx;
++		led-modes = <0 8>;
 +	};
  };
  
  /* The Debug UART, on Rpi5 it's on JST-SH 1.0mm 3-pin connector
-@@ -53,12 +187,538 @@ &uart10 {
+@@ -53,12 +188,538 @@ &uart10 {
  	status = "okay";
  };
  
@@ -74810,7 +74811,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  		axi_chan_start_first_queued(chan);
  	spin_unlock_irqrestore(&chan->vc.lock, flags);
  }
-@@ -569,7 +656,7 @@ static void dw_axi_dma_set_hw_channel(struct axi_dma_chan *chan, bool set)
+@@ -574,7 +661,7 @@ static void dw_axi_dma_set_hw_channel(struct axi_dma_chan *chan, bool set)
  	unsigned long reg_value, val;
  
  	if (!chip->apb_regs) {
@@ -74819,7 +74820,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  		return;
  	}
  
-@@ -655,34 +742,48 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
+@@ -660,34 +747,48 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
  	size_t axi_block_ts;
  	size_t block_ts;
  	u32 ctllo, ctlhi;
@@ -74877,7 +74878,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  			DWAXIDMAC_CH_CTL_L_INC << CH_CTL_L_DST_INC_POS |
  			DWAXIDMAC_CH_CTL_L_NOINC << CH_CTL_L_SRC_INC_POS;
  		block_ts = len >> reg_width;
-@@ -691,6 +792,11 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
+@@ -696,6 +797,11 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
  		return -EINVAL;
  	}
  
@@ -74889,7 +74890,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	if (block_ts > axi_block_ts)
  		return -EINVAL;
  
-@@ -701,7 +807,7 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
+@@ -706,7 +812,7 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
  	ctlhi = CH_CTL_H_LLI_VALID;
  
  	if (chan->chip->dw->hdata->restrict_axi_burst_len) {
@@ -74898,7 +74899,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  		ctlhi |= CH_CTL_H_ARLEN_EN | CH_CTL_H_AWLEN_EN |
  			 burst_len << CH_CTL_H_ARLEN_POS |
  			 burst_len << CH_CTL_H_AWLEN_POS;
-@@ -718,14 +824,17 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
+@@ -723,14 +829,17 @@ static int dw_axi_dma_set_hw_desc(struct axi_dma_chan *chan,
  	}
  
  	hw_desc->lli->block_ts_lo = cpu_to_le32(block_ts - 1);
@@ -74919,7 +74920,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	return 0;
  }
  
-@@ -742,9 +851,6 @@ static size_t calculate_block_len(struct axi_dma_chan *chan,
+@@ -747,9 +856,6 @@ static size_t calculate_block_len(struct axi_dma_chan *chan,
  	case DMA_MEM_TO_DEV:
  		data_width = BIT(chan->chip->dw->hdata->m_data_width);
  		mem_width = __ffs(data_width | dma_addr | buf_len);
@@ -74929,7 +74930,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  		block_len = axi_block_ts << mem_width;
  		break;
  	case DMA_DEV_TO_MEM:
-@@ -815,6 +921,8 @@ dw_axi_dma_chan_prep_cyclic(struct dma_chan *dchan, dma_addr_t dma_addr,
+@@ -820,6 +926,8 @@ dw_axi_dma_chan_prep_cyclic(struct dma_chan *dchan, dma_addr_t dma_addr,
  		src_addr += segment_len;
  	}
  
@@ -74938,7 +74939,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	llp = desc->hw_desc[0].llp;
  
  	/* Managed transfer list */
-@@ -880,6 +988,9 @@ dw_axi_dma_chan_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
+@@ -885,6 +993,9 @@ dw_axi_dma_chan_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
  		mem = sg_dma_address(sg);
  		len = sg_dma_len(sg);
  		num_segments = DIV_ROUND_UP(sg_dma_len(sg), axi_block_len);
@@ -74948,7 +74949,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  		segment_len = DIV_ROUND_UP(sg_dma_len(sg), num_segments);
  
  		do {
-@@ -894,6 +1005,8 @@ dw_axi_dma_chan_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
+@@ -899,6 +1010,8 @@ dw_axi_dma_chan_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
  		} while (len >= segment_len);
  	}
  
@@ -74957,7 +74958,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	/* Set end-of-link to the last link descriptor of list */
  	set_desc_last(&desc->hw_desc[num_sgs - 1]);
  
-@@ -972,7 +1085,7 @@ dma_chan_prep_dma_memcpy(struct dma_chan *dchan, dma_addr_t dst_adr,
+@@ -977,7 +1090,7 @@ dma_chan_prep_dma_memcpy(struct dma_chan *dchan, dma_addr_t dst_adr,
  
  		reg = CH_CTL_H_LLI_VALID;
  		if (chan->chip->dw->hdata->restrict_axi_burst_len) {
@@ -74966,7 +74967,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  
  			reg |= (CH_CTL_H_ARLEN_EN |
  				burst_len << CH_CTL_H_ARLEN_POS |
-@@ -1001,6 +1114,8 @@ dma_chan_prep_dma_memcpy(struct dma_chan *dchan, dma_addr_t dst_adr,
+@@ -1006,6 +1119,8 @@ dma_chan_prep_dma_memcpy(struct dma_chan *dchan, dma_addr_t dst_adr,
  		num++;
  	}
  
@@ -74975,7 +74976,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	/* Set end-of-link to the last link descriptor of list */
  	set_desc_last(&desc->hw_desc[num - 1]);
  	/* Managed transfer list */
-@@ -1049,7 +1164,7 @@ static void axi_chan_dump_lli(struct axi_dma_chan *chan,
+@@ -1054,7 +1169,7 @@ static void axi_chan_dump_lli(struct axi_dma_chan *chan,
  static void axi_chan_list_dump_lli(struct axi_dma_chan *chan,
  				   struct axi_dma_desc *desc_head)
  {
@@ -74984,7 +74985,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	int i;
  
  	for (i = 0; i < count; i++)
-@@ -1092,11 +1207,11 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
+@@ -1097,11 +1212,11 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
  
  static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
  {
@@ -74997,7 +74998,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	u64 llp;
  	int i;
  
-@@ -1118,6 +1233,7 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
+@@ -1123,6 +1238,7 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
  	if (chan->cyclic) {
  		desc = vd_to_axi_desc(vd);
  		if (desc) {
@@ -75005,7 +75006,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  			llp = lo_hi_readq(chan->chan_regs + CH_LLP);
  			for (i = 0; i < count; i++) {
  				hw_desc = &desc->hw_desc[i];
-@@ -1138,6 +1254,9 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
+@@ -1143,6 +1259,9 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
  		/* Remove the completed descriptor from issued list before completing */
  		list_del(&vd->node);
  		vchan_cookie_complete(vd);
@@ -75015,7 +75016,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	}
  
  out:
-@@ -1355,19 +1474,85 @@ static int __maybe_unused axi_dma_runtime_resume(struct device *dev)
+@@ -1360,19 +1479,85 @@ static int __maybe_unused axi_dma_runtime_resume(struct device *dev)
  	return axi_dma_resume(chip);
  }
  
@@ -75105,7 +75106,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	return dchan;
  }
  
-@@ -1375,6 +1560,7 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+@@ -1380,6 +1565,7 @@ static int parse_device_properties(struct axi_dma_chip *chip)
  {
  	struct device *dev = chip->dev;
  	u32 tmp, carr[DMAC_MAX_CHANNELS];
@@ -75113,7 +75114,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	int ret;
  
  	ret = device_property_read_u32(dev, "dma-channels", &tmp);
-@@ -1395,6 +1581,10 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+@@ -1400,6 +1586,10 @@ static int parse_device_properties(struct axi_dma_chip *chip)
  
  	chip->dw->hdata->nr_masters = tmp;
  
@@ -75124,7 +75125,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	ret = device_property_read_u32(dev, "snps,data-width", &tmp);
  	if (ret)
  		return ret;
-@@ -1427,17 +1617,32 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+@@ -1432,17 +1622,32 @@ static int parse_device_properties(struct axi_dma_chip *chip)
  	}
  
  	/* axi-max-burst-len is optional property */
@@ -75165,7 +75166,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	return 0;
  }
  
-@@ -1465,6 +1670,7 @@ static int dw_probe(struct platform_device *pdev)
+@@ -1470,6 +1675,7 @@ static int dw_probe(struct platform_device *pdev)
  	struct dw_axi_dma *dw;
  	struct dw_axi_dma_hcfg *hdata;
  	struct reset_control *resets;
@@ -75173,7 +75174,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	unsigned int flags;
  	u32 i;
  	int ret;
-@@ -1548,7 +1754,7 @@ static int dw_probe(struct platform_device *pdev)
+@@ -1553,7 +1759,7 @@ static int dw_probe(struct platform_device *pdev)
  	dma_cap_set(DMA_CYCLIC, dw->dma.cap_mask);
  
  	/* DMA capabilities */
@@ -75182,7 +75183,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	dw->dma.src_addr_widths = AXI_DMA_BUSWIDTHS;
  	dw->dma.dst_addr_widths = AXI_DMA_BUSWIDTHS;
  	dw->dma.directions = BIT(DMA_MEM_TO_MEM);
-@@ -1575,9 +1781,21 @@ static int dw_probe(struct platform_device *pdev)
+@@ -1580,9 +1786,21 @@ static int dw_probe(struct platform_device *pdev)
  	 * Synopsis DesignWare AxiDMA datasheet mentioned Maximum
  	 * supported blocks is 1024. Device register width is 4 bytes.
  	 * Therefore, set constraint to 1024 * 4.
@@ -77501,7 +77502,7 @@ diff --git a/drivers/gpio/gpio-mmio.c b/drivers/gpio/gpio-mmio.c
 diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
 --- a/drivers/gpio/gpio-pca953x.c
 +++ b/drivers/gpio/gpio-pca953x.c
-@@ -1364,6 +1364,7 @@ static const struct of_device_id pca953x_dt_ids[] = {
+@@ -1372,6 +1372,7 @@ static const struct of_device_id pca953x_dt_ids[] = {
  	{ .compatible = "ti,tca9535", .data = OF_953X(16, PCA_INT), },
  	{ .compatible = "ti,tca9538", .data = OF_953X( 8, PCA_INT), },
  	{ .compatible = "ti,tca9539", .data = OF_953X(16, PCA_INT), },
@@ -77719,9 +77720,9 @@ diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
  	int ret;
 +	int id;
  
- 	gdev = kzalloc(sizeof(*gdev), GFP_KERNEL);
- 	if (!gdev)
-@@ -951,7 +991,16 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
+ 	/* Only allow one set() and one set_multiple(). */
+ 	if ((gc->set && gc->set_rv) ||
+@@ -956,7 +996,16 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
  	gc->gpiodev = gdev;
  	gpiochip_set_data(gc, data);
  
@@ -77739,7 +77740,7 @@ diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
  	if (ret < 0)
  		goto err_free_gdev;
  	gdev->id = ret;
-@@ -2815,8 +2864,8 @@ int gpiod_direction_output(struct gpio_desc *desc, int value)
+@@ -2843,8 +2892,8 @@ int gpiod_direction_output(struct gpio_desc *desc, int value)
  		value = !!value;
  
  	/* GPIOs used for enabled IRQs shall not be set as output */
@@ -77750,7 +77751,7 @@ diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
  		gpiod_err(desc,
  			  "%s: tried to set a GPIO tied to an IRQ as output\n",
  			  __func__);
-@@ -3767,8 +3816,8 @@ int gpiochip_lock_as_irq(struct gpio_chip *gc, unsigned int offset)
+@@ -3828,8 +3877,8 @@ int gpiochip_lock_as_irq(struct gpio_chip *gc, unsigned int offset)
  	}
  
  	/* To be valid for IRQ the line needs to be input or open drain */
@@ -78383,7 +78384,7 @@ diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
 diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
 --- a/drivers/gpu/drm/drm_fb_helper.c
 +++ b/drivers/gpu/drm/drm_fb_helper.c
-@@ -1774,7 +1774,7 @@ __drm_fb_helper_initial_config_and_unlock(struct drm_fb_helper *fb_helper)
+@@ -1775,7 +1775,7 @@ __drm_fb_helper_initial_config_and_unlock(struct drm_fb_helper *fb_helper)
  	struct drm_device *dev = fb_helper->dev;
  	struct fb_info *info;
  	unsigned int width, height;
@@ -78392,7 +78393,7 @@ diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
  
  	width = dev->mode_config.max_width;
  	height = dev->mode_config.max_height;
-@@ -1808,6 +1808,15 @@ __drm_fb_helper_initial_config_and_unlock(struct drm_fb_helper *fb_helper)
+@@ -1809,6 +1809,15 @@ __drm_fb_helper_initial_config_and_unlock(struct drm_fb_helper *fb_helper)
  	 * register the fbdev emulation instance in kernel_fb_helper_list. */
  	mutex_unlock(&fb_helper->lock);
  
@@ -78657,7 +78658,7 @@ diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_help
 diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
 --- a/drivers/gpu/drm/i915/display/intel_display.c
 +++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -7651,6 +7651,19 @@ int intel_atomic_commit(struct drm_device *dev, struct drm_atomic_state *_state,
+@@ -7653,6 +7653,19 @@ int intel_atomic_commit(struct drm_device *dev, struct drm_atomic_state *_state,
  				state->base.legacy_cursor_update = false;
  	}
  
@@ -78704,7 +78705,7 @@ diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
 diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
 --- a/drivers/gpu/drm/panel/Kconfig
 +++ b/drivers/gpu/drm/panel/Kconfig
-@@ -185,6 +185,15 @@ config DRM_PANEL_HIMAX_HX8394
+@@ -186,6 +186,15 @@ config DRM_PANEL_HIMAX_HX8394
  
  	  If M is selected the module will be called panel-himax-hx8394.
  
@@ -78720,7 +78721,7 @@ diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
  config DRM_PANEL_ILITEK_IL9322
  	tristate "Ilitek ILI9322 320x240 QVGA panels"
  	depends on OF && SPI
-@@ -223,6 +232,17 @@ config DRM_PANEL_ILITEK_ILI9806E
+@@ -224,6 +233,17 @@ config DRM_PANEL_ILITEK_ILI9806E
  	  Say Y if you want to enable support for panels based on the
  	  Ilitek ILI9806E controller.
  
@@ -78738,7 +78739,7 @@ diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
  config DRM_PANEL_ILITEK_ILI9881C
  	tristate "Ilitek ILI9881C-based panels"
  	depends on OF
-@@ -909,6 +929,17 @@ config DRM_PANEL_TDO_TL070WSH30
+@@ -915,6 +935,17 @@ config DRM_PANEL_TDO_TL070WSH30
  	  24 bit RGB per pixel. It provides a MIPI DSI interface to
  	  the host, a built-in LED backlight and touch controller.
  
@@ -78756,7 +78757,7 @@ diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
  config DRM_PANEL_TPO_TD028TTEC1
  	tristate "Toppoly (TPO) TD028TTEC1 panel driver"
  	depends on OF && SPI
-@@ -969,6 +1000,26 @@ config DRM_PANEL_VISIONOX_VTDR6130
+@@ -976,6 +1007,26 @@ config DRM_PANEL_VISIONOX_VTDR6130
  	  Say Y here if you want to enable support for Visionox
  	  VTDR6130 1080x2400 AMOLED DSI panel.
  
@@ -81309,7 +81310,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  	ddc = of_parse_phandle(dev->of_node, "ddc-i2c-bus", 0);
  	if (ddc) {
  		panel->ddc = of_find_i2c_adapter_by_node(ddc);
-@@ -2264,6 +2245,32 @@ static const struct panel_desc friendlyarm_hd702e = {
+@@ -2289,6 +2270,32 @@ static const struct panel_desc friendlyarm_hd702e = {
  	},
  };
  
@@ -81342,7 +81343,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  static const struct drm_display_mode giantplus_gpg482739qs5_mode = {
  	.clock = 9000,
  	.hdisplay = 480,
-@@ -2444,6 +2451,38 @@ static const struct panel_desc innolux_at043tn24 = {
+@@ -2469,6 +2476,38 @@ static const struct panel_desc innolux_at043tn24 = {
  	.bus_flags = DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE,
  };
  
@@ -81381,7 +81382,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  static const struct drm_display_mode innolux_at070tn92_mode = {
  	.clock = 33333,
  	.hdisplay = 800,
-@@ -3857,6 +3896,31 @@ static const struct panel_desc rocktech_rk043fn48h = {
+@@ -3882,6 +3921,31 @@ static const struct panel_desc rocktech_rk043fn48h = {
  	.connector_type = DRM_MODE_CONNECTOR_DPI,
  };
  
@@ -81413,7 +81414,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  static const struct display_timing rocktech_rk070er9427_timing = {
  	.pixelclock = { 26400000, 33300000, 46800000 },
  	.hactive = { 800, 800, 800 },
-@@ -4800,6 +4864,9 @@ static const struct of_device_id platform_of_match[] = {
+@@ -4828,6 +4892,9 @@ static const struct of_device_id platform_of_match[] = {
  	}, {
  		.compatible = "friendlyarm,hd702e",
  		.data = &friendlyarm_hd702e,
@@ -81423,7 +81424,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  	}, {
  		.compatible = "giantplus,gpg482739qs5",
  		.data = &giantplus_gpg482739qs5
-@@ -4821,6 +4888,9 @@ static const struct of_device_id platform_of_match[] = {
+@@ -4849,6 +4916,9 @@ static const struct of_device_id platform_of_match[] = {
  	}, {
  		.compatible = "innolux,at043tn24",
  		.data = &innolux_at043tn24,
@@ -81433,7 +81434,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  	}, {
  		.compatible = "innolux,at070tn92",
  		.data = &innolux_at070tn92,
-@@ -4980,6 +5050,9 @@ static const struct of_device_id platform_of_match[] = {
+@@ -5008,6 +5078,9 @@ static const struct of_device_id platform_of_match[] = {
  	}, {
  		.compatible = "rocktech,rk043fn48h",
  		.data = &rocktech_rk043fn48h,
@@ -81443,7 +81444,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  	}, {
  		.compatible = "rocktech,rk070er9427",
  		.data = &rocktech_rk070er9427,
-@@ -5337,6 +5410,9 @@ static const struct panel_desc_dsi osd101t2045_53ts = {
+@@ -5365,6 +5438,9 @@ static const struct panel_desc_dsi osd101t2045_53ts = {
  	.lanes = 4,
  };
  
@@ -81453,7 +81454,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  static const struct of_device_id dsi_of_match[] = {
  	{
  		.compatible = "auo,b080uan01",
-@@ -5359,21 +5435,138 @@ static const struct of_device_id dsi_of_match[] = {
+@@ -5387,21 +5463,138 @@ static const struct of_device_id dsi_of_match[] = {
  	}, {
  		.compatible = "osddisplays,osd101t2045-53ts",
  		.data = &osd101t2045_53ts
@@ -92654,17 +92655,16 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  
  #define V3D_MAX_QUEUES (V3D_CPU + 1)
  
-@@ -62,6 +61,9 @@ struct v3d_queue_state {
- 
+@@ -63,6 +62,8 @@ struct v3d_queue_state {
  	/* Currently active job for this queue */
  	struct v3d_job *active_job;
-+	spinlock_t queue_lock;
+ 	spinlock_t queue_lock;
 +	/* Protect dma fence for signalling job completion */
 +	spinlock_t fence_lock;
  };
  
  /* Performance monitor object. The perform lifetime is controlled by userspace
-@@ -104,11 +106,18 @@ enum v3d_irq {
+@@ -105,11 +106,18 @@ enum v3d_irq {
  	V3D_MAX_IRQS,
  };
  
@@ -92684,7 +92684,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  
  	/* Short representation (e.g. 5, 6) of the V3D tech revision */
  	int rev;
-@@ -123,7 +132,14 @@ struct v3d_dev {
+@@ -124,7 +132,14 @@ struct v3d_dev {
  	void __iomem *core_regs[3];
  	void __iomem *bridge_regs;
  	void __iomem *gca_regs;
@@ -92699,7 +92699,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  	struct reset_control *reset;
  
  	/* Virtual and DMA addresses of the single shared page table. */
-@@ -148,17 +164,15 @@ struct v3d_dev {
+@@ -149,9 +164,12 @@ struct v3d_dev {
  	struct drm_mm mm;
  	spinlock_t mm_lock;
  
@@ -92714,15 +92714,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  
  	struct v3d_queue_state queue[V3D_MAX_QUEUES];
  
--	/* Spinlock used to synchronize the overflow memory
--	 * management against bin job submission.
--	 */
--	spinlock_t job_lock;
--
- 	/* Used to track the active perfmon if any. */
- 	struct v3d_perfmon *active_perfmon;
- 
-@@ -186,6 +200,12 @@ struct v3d_dev {
+@@ -182,6 +200,12 @@ struct v3d_dev {
  		u32 num_allocated;
  		u32 pages_allocated;
  	} bo_stats;
@@ -92735,7 +92727,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  };
  
  static inline struct v3d_dev *
-@@ -197,7 +217,7 @@ to_v3d_dev(struct drm_device *dev)
+@@ -193,7 +217,7 @@ to_v3d_dev(struct drm_device *dev)
  static inline bool
  v3d_has_csd(struct v3d_dev *v3d)
  {
@@ -92744,7 +92736,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  }
  
  #define v3d_to_pdev(v3d) to_platform_device((v3d)->drm.dev)
-@@ -259,6 +279,15 @@ to_v3d_fence(struct dma_fence *fence)
+@@ -255,6 +279,15 @@ to_v3d_fence(struct dma_fence *fence)
  #define V3D_GCA_READ(offset) readl(v3d->gca_regs + offset)
  #define V3D_GCA_WRITE(offset, val) writel(val, v3d->gca_regs + offset)
  
@@ -92760,7 +92752,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  #define V3D_CORE_READ(core, offset) readl(v3d->core_regs[core] + offset)
  #define V3D_CORE_WRITE(core, offset, val) writel(val, v3d->core_regs[core] + offset)
  
-@@ -289,9 +318,9 @@ struct v3d_job {
+@@ -285,9 +318,9 @@ struct v3d_job {
  	struct v3d_perfmon *perfmon;
  
  	/* File descriptor of the process that submitted the job that could be used
@@ -92772,13 +92764,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  
  	/* Callback for the freeing of the job on refcount going to 0. */
  	void (*free)(struct kref *ref);
-@@ -532,15 +561,21 @@ void v3d_get_stats(const struct v3d_stats *stats, u64 timestamp,
- 
- /* v3d_fence.c */
- extern const struct dma_fence_ops v3d_fence_ops;
--struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue queue);
-+struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue q);
- 
+@@ -533,10 +566,16 @@ struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue q);
  /* v3d_gem.c */
  int v3d_gem_init(struct drm_device *dev);
  void v3d_gem_destroy(struct drm_device *dev);
@@ -92795,7 +92781,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  /* v3d_submit.c */
  void v3d_job_cleanup(struct v3d_job *job);
  void v3d_job_put(struct v3d_job *job);
-@@ -554,6 +589,7 @@ int v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
+@@ -550,6 +589,7 @@ int v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
  			 struct drm_file *file_priv);
  
  /* v3d_irq.c */
@@ -92803,7 +92789,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  int v3d_irq_init(struct v3d_dev *v3d);
  void v3d_irq_enable(struct v3d_dev *v3d);
  void v3d_irq_disable(struct v3d_dev *v3d);
-@@ -570,7 +606,7 @@ void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
+@@ -566,7 +606,7 @@ void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
  				   unsigned int count);
  void v3d_performance_query_info_free(struct v3d_performance_query_info *query_info,
  				     unsigned int count);
@@ -92812,7 +92798,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
  int v3d_sched_init(struct v3d_dev *v3d);
  void v3d_sched_fini(struct v3d_dev *v3d);
  
-@@ -592,7 +628,10 @@ int v3d_perfmon_get_values_ioctl(struct drm_device *dev, void *data,
+@@ -588,7 +628,10 @@ int v3d_perfmon_get_values_ioctl(struct drm_device *dev, void *data,
  				 struct drm_file *file_priv);
  int v3d_perfmon_get_counter_ioctl(struct drm_device *dev, void *data,
  				  struct drm_file *file_priv);
@@ -92826,32 +92812,15 @@ diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
 diff --git a/drivers/gpu/drm/v3d/v3d_fence.c b/drivers/gpu/drm/v3d/v3d_fence.c
 --- a/drivers/gpu/drm/v3d/v3d_fence.c
 +++ b/drivers/gpu/drm/v3d/v3d_fence.c
-@@ -3,8 +3,9 @@
- 
- #include "v3d_drv.h"
- 
--struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue queue)
-+struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue q)
- {
-+	struct v3d_queue_state *queue = &v3d->queue[q];
- 	struct v3d_fence *fence;
- 
- 	fence = kzalloc(sizeof(*fence), GFP_KERNEL);
-@@ -12,10 +13,10 @@ struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue queue)
- 		return ERR_PTR(-ENOMEM);
- 
+@@ -15,7 +15,7 @@ struct dma_fence *v3d_fence_create(struct v3d_dev *v3d, enum v3d_queue q)
  	fence->dev = &v3d->drm;
--	fence->queue = queue;
--	fence->seqno = ++v3d->queue[queue].emit_seqno;
--	dma_fence_init(&fence->base, &v3d_fence_ops, &v3d->job_lock,
--		       v3d->queue[queue].fence_context, fence->seqno);
-+	fence->queue = q;
-+	fence->seqno = ++queue->emit_seqno;
+ 	fence->queue = q;
+ 	fence->seqno = ++queue->emit_seqno;
+-	dma_fence_init(&fence->base, &v3d_fence_ops, &queue->queue_lock,
 +	dma_fence_init(&fence->base, &v3d_fence_ops, &queue->fence_lock,
-+		       queue->fence_context, fence->seqno);
+ 		       queue->fence_context, fence->seqno);
  
  	return &fence->base;
- }
 diff --git a/drivers/gpu/drm/v3d/v3d_gem.c b/drivers/gpu/drm/v3d/v3d_gem.c
 --- a/drivers/gpu/drm/v3d/v3d_gem.c
 +++ b/drivers/gpu/drm/v3d/v3d_gem.c
@@ -92937,21 +92906,15 @@ diff --git a/drivers/gpu/drm/v3d/v3d_gem.c b/drivers/gpu/drm/v3d/v3d_gem.c
  		return;
  
  	V3D_CORE_WRITE(core, V3D_CTL_L2CACTL,
-@@ -254,10 +272,12 @@ v3d_gem_init(struct drm_device *dev)
- 		queue->fence_context = dma_fence_context_alloc(1);
- 		memset(&queue->stats, 0, sizeof(queue->stats));
+@@ -256,6 +274,7 @@ v3d_gem_init(struct drm_device *dev)
  		seqcount_init(&queue->stats.lock);
-+
-+		spin_lock_init(&queue->queue_lock);
+ 
+ 		spin_lock_init(&queue->queue_lock);
 +		spin_lock_init(&queue->fence_lock);
  	}
  
  	spin_lock_init(&v3d->mm_lock);
--	spin_lock_init(&v3d->job_lock);
- 	ret = drmm_mutex_init(dev, &v3d->bo_lock);
- 	if (ret)
- 		return ret;
-@@ -271,6 +291,8 @@ v3d_gem_init(struct drm_device *dev)
+@@ -272,6 +291,8 @@ v3d_gem_init(struct drm_device *dev)
  	if (ret)
  		return ret;
  
@@ -92960,7 +92923,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_gem.c b/drivers/gpu/drm/v3d/v3d_gem.c
  	/* Note: We don't allocate address 0.  Various bits of HW
  	 * treat 0 as special, such as the occlusion query counters
  	 * where 0 means "disabled".
-@@ -290,11 +312,14 @@ v3d_gem_init(struct drm_device *dev)
+@@ -291,11 +312,14 @@ v3d_gem_init(struct drm_device *dev)
  	v3d_init_hw_state(v3d);
  	v3d_mmu_set_page_table(v3d);
  
@@ -92976,7 +92939,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_gem.c b/drivers/gpu/drm/v3d/v3d_gem.c
  	}
  
  	return 0;
-@@ -307,6 +332,7 @@ v3d_gem_destroy(struct drm_device *dev)
+@@ -308,6 +332,7 @@ v3d_gem_destroy(struct drm_device *dev)
  	enum v3d_queue q;
  
  	v3d_sched_fini(v3d);
@@ -93042,27 +93005,6 @@ new file mode 100644
 diff --git a/drivers/gpu/drm/v3d/v3d_irq.c b/drivers/gpu/drm/v3d/v3d_irq.c
 --- a/drivers/gpu/drm/v3d/v3d_irq.c
 +++ b/drivers/gpu/drm/v3d/v3d_irq.c
-@@ -62,17 +62,17 @@ v3d_overflow_mem_work(struct work_struct *work)
- 	 * bin job got scheduled, that's fine.  We'll just give them
- 	 * some binner pool anyway.
- 	 */
--	spin_lock_irqsave(&v3d->job_lock, irqflags);
-+	spin_lock_irqsave(&queue->queue_lock, irqflags);
- 	bin_job = (struct v3d_bin_job *)queue->active_job;
- 
- 	if (!bin_job) {
--		spin_unlock_irqrestore(&v3d->job_lock, irqflags);
-+		spin_unlock_irqrestore(&queue->queue_lock, irqflags);
- 		goto out;
- 	}
- 
- 	drm_gem_object_get(obj);
- 	list_add_tail(&bo->unref_head, &bin_job->render->unref_list);
--	spin_unlock_irqrestore(&v3d->job_lock, irqflags);
-+	spin_unlock_irqrestore(&queue->queue_lock, irqflags);
- 
- 	v3d_mmu_flush_all(v3d);
- 
 @@ -137,7 +137,7 @@ v3d_irq(int irq, void *arg)
  	/* We shouldn't be triggering these if we have GMP in
  	 * always-allowed mode.
@@ -93469,42 +93411,107 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  
  	v3d_stats_update(global_stats, now);
  
-@@ -204,27 +226,28 @@ static struct dma_fence *v3d_bin_job_run(struct drm_sched_job *sched_job)
- {
- 	struct v3d_bin_job *job = to_bin_job(sched_job);
+@@ -206,11 +228,15 @@ static struct dma_fence *v3d_bin_job_run(struct drm_sched_job *sched_job)
  	struct v3d_dev *v3d = job->base.v3d;
-+	struct v3d_queue_state *queue = &v3d->queue[V3D_BIN];
+ 	struct v3d_queue_state *queue = &v3d->queue[V3D_BIN];
  	struct drm_device *dev = &v3d->drm;
- 	struct dma_fence *fence;
+-	struct dma_fence *fence = NULL;
++	struct dma_fence *fence;
  	unsigned long irqflags;
  
- 	if (unlikely(job->base.base.s_fence->finished.error)) {
--		spin_lock_irqsave(&v3d->job_lock, irqflags);
--		v3d->queue[V3D_BIN].active_job = NULL;
--		spin_unlock_irqrestore(&v3d->job_lock, irqflags);
+-	if (unlikely(job->base.base.s_fence->finished.error))
+-		goto out_clean_job;
++	if (unlikely(job->base.base.s_fence->finished.error)) {
 +		spin_lock_irqsave(&queue->queue_lock, irqflags);
 +		queue->active_job = NULL;
 +		spin_unlock_irqrestore(&queue->queue_lock, irqflags);
- 		return NULL;
- 	}
++		return NULL;
++	}
  
  	/* Lock required around bin_job update vs
  	 * v3d_overflow_mem_work().
- 	 */
--	spin_lock_irqsave(&v3d->job_lock, irqflags);
--	v3d->queue[V3D_BIN].active_job = &job->base;
-+	spin_lock_irqsave(&queue->queue_lock, irqflags);
-+	queue->active_job = &job->base;
- 	/* Clear out the overflow allocation, so we don't
- 	 * reuse the overflow attached to a previous job.
- 	 */
- 	V3D_CORE_WRITE(0, V3D_PTB_BPOS, 0);
--	spin_unlock_irqrestore(&v3d->job_lock, irqflags);
-+	spin_unlock_irqrestore(&queue->queue_lock, irqflags);
+@@ -227,7 +253,7 @@ static struct dma_fence *v3d_bin_job_run(struct drm_sched_job *sched_job)
  
- 	v3d_invalidate_caches(v3d);
+ 	fence = v3d_fence_create(v3d, V3D_BIN);
+ 	if (IS_ERR(fence))
+-		goto out_clean_job;
++		return NULL;
  
-@@ -339,11 +362,11 @@ v3d_tfu_job_run(struct drm_sched_job *sched_job)
+ 	if (job->base.irq_fence)
+ 		dma_fence_put(job->base.irq_fence);
+@@ -255,12 +281,6 @@ static struct dma_fence *v3d_bin_job_run(struct drm_sched_job *sched_job)
+ 	V3D_CORE_WRITE(0, V3D_CLE_CT0QEA, job->end);
+ 
+ 	return fence;
+-
+-out_clean_job:
+-	spin_lock_irqsave(&queue->queue_lock, irqflags);
+-	queue->active_job = NULL;
+-	spin_unlock_irqrestore(&queue->queue_lock, irqflags);
+-	return fence;
+ }
+ 
+ static struct dma_fence *v3d_render_job_run(struct drm_sched_job *sched_job)
+@@ -268,10 +288,12 @@ static struct dma_fence *v3d_render_job_run(struct drm_sched_job *sched_job)
+ 	struct v3d_render_job *job = to_render_job(sched_job);
+ 	struct v3d_dev *v3d = job->base.v3d;
+ 	struct drm_device *dev = &v3d->drm;
+-	struct dma_fence *fence = NULL;
++	struct dma_fence *fence;
+ 
+-	if (unlikely(job->base.base.s_fence->finished.error))
+-		goto out_clean_job;
++	if (unlikely(job->base.base.s_fence->finished.error)) {
++		v3d->queue[V3D_RENDER].active_job = NULL;
++		return NULL;
++	}
+ 
+ 	v3d->queue[V3D_RENDER].active_job = &job->base;
+ 
+@@ -285,7 +307,7 @@ static struct dma_fence *v3d_render_job_run(struct drm_sched_job *sched_job)
+ 
+ 	fence = v3d_fence_create(v3d, V3D_RENDER);
+ 	if (IS_ERR(fence))
+-		goto out_clean_job;
++		return NULL;
+ 
+ 	if (job->base.irq_fence)
+ 		dma_fence_put(job->base.irq_fence);
+@@ -306,10 +328,6 @@ static struct dma_fence *v3d_render_job_run(struct drm_sched_job *sched_job)
+ 	V3D_CORE_WRITE(0, V3D_CLE_CT1QEA, job->end);
+ 
+ 	return fence;
+-
+-out_clean_job:
+-	v3d->queue[V3D_RENDER].active_job = NULL;
+-	return fence;
+ }
+ 
+ static struct dma_fence *
+@@ -318,16 +336,18 @@ v3d_tfu_job_run(struct drm_sched_job *sched_job)
+ 	struct v3d_tfu_job *job = to_tfu_job(sched_job);
+ 	struct v3d_dev *v3d = job->base.v3d;
+ 	struct drm_device *dev = &v3d->drm;
+-	struct dma_fence *fence = NULL;
++	struct dma_fence *fence;
+ 
+-	if (unlikely(job->base.base.s_fence->finished.error))
+-		goto out_clean_job;
++	if (unlikely(job->base.base.s_fence->finished.error)) {
++		v3d->queue[V3D_TFU].active_job = NULL;
++		return NULL;
++	}
+ 
+ 	v3d->queue[V3D_TFU].active_job = &job->base;
+ 
+ 	fence = v3d_fence_create(v3d, V3D_TFU);
+ 	if (IS_ERR(fence))
+-		goto out_clean_job;
++		return NULL;
+ 
+ 	if (job->base.irq_fence)
+ 		dma_fence_put(job->base.irq_fence);
+@@ -342,11 +362,11 @@ v3d_tfu_job_run(struct drm_sched_job *sched_job)
  	V3D_WRITE(V3D_TFU_ICA(v3d->ver), job->args.ica);
  	V3D_WRITE(V3D_TFU_IUA(v3d->ver), job->args.iua);
  	V3D_WRITE(V3D_TFU_IOA(v3d->ver), job->args.ioa);
@@ -93518,10 +93525,28 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  		V3D_WRITE(V3D_TFU_COEF1(v3d->ver), job->args.coef[1]);
  		V3D_WRITE(V3D_TFU_COEF2(v3d->ver), job->args.coef[2]);
  		V3D_WRITE(V3D_TFU_COEF3(v3d->ver), job->args.coef[3]);
-@@ -368,16 +391,6 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
- 		return NULL;
- 	}
+@@ -355,10 +375,6 @@ v3d_tfu_job_run(struct drm_sched_job *sched_job)
+ 	V3D_WRITE(V3D_TFU_ICFG(v3d->ver), job->args.icfg | V3D_TFU_ICFG_IOC);
  
+ 	return fence;
+-
+-out_clean_job:
+-	v3d->queue[V3D_TFU].active_job = NULL;
+-	return fence;
+ }
+ 
+ static struct dma_fence *
+@@ -367,21 +383,13 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
+ 	struct v3d_csd_job *job = to_csd_job(sched_job);
+ 	struct v3d_dev *v3d = job->base.v3d;
+ 	struct drm_device *dev = &v3d->drm;
+-	struct dma_fence *fence = NULL;
++	struct dma_fence *fence;
+ 	int i, csd_cfg0_reg;
+ 
+-	if (unlikely(job->base.base.s_fence->finished.error))
+-		goto out_clean_job;
+-
 -	/* The HW interprets a workgroup size of 0 as 65536; however, the
 -	 * user-space driver exposes a maximum of 65535. Therefore, a 0 in
 -	 * any dimension means that we have no workgroups and the compute
@@ -93530,12 +93555,23 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
 -	if (!V3D_GET_FIELD(job->args.cfg[0], V3D_CSD_QUEUED_CFG0_NUM_WGS_X) ||
 -	    !V3D_GET_FIELD(job->args.cfg[1], V3D_CSD_QUEUED_CFG1_NUM_WGS_Y) ||
 -	    !V3D_GET_FIELD(job->args.cfg[2], V3D_CSD_QUEUED_CFG2_NUM_WGS_Z))
--		return NULL;
--
++	if (unlikely(job->base.base.s_fence->finished.error)) {
++		v3d->queue[V3D_CSD].active_job = NULL;
+ 		return NULL;
++	}
+ 
  	v3d->queue[V3D_CSD].active_job = &job->base;
  
- 	v3d_invalidate_caches(v3d);
-@@ -404,7 +417,7 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
+@@ -389,7 +397,7 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
+ 
+ 	fence = v3d_fence_create(v3d, V3D_CSD);
+ 	if (IS_ERR(fence))
+-		goto out_clean_job;
++		return NULL;
+ 
+ 	if (job->base.irq_fence)
+ 		dma_fence_put(job->base.irq_fence);
+@@ -409,17 +417,13 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
  	 *
  	 * XXX: Set the CFG7 register
  	 */
@@ -93544,7 +93580,17 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  		V3D_CORE_WRITE(0, V3D_V7_CSD_QUEUED_CFG7, 0);
  
  	/* CFG0 write kicks off the job. */
-@@ -428,13 +441,13 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
+ 	V3D_CORE_WRITE(0, csd_cfg0_reg, job->args.cfg[0]);
+ 
+ 	return fence;
+-
+-out_clean_job:
+-	v3d->queue[V3D_CSD].active_job = NULL;
+-	return fence;
+ }
+ 
+ static void
+@@ -437,13 +441,13 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
  
  	wg_counts = (uint32_t *)(bo->vaddr + indirect_csd->offset);
  
@@ -93561,7 +93607,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	num_batches = DIV_ROUND_UP(indirect_csd->wg_size, 16) *
  		      (wg_counts[0] * wg_counts[1] * wg_counts[2]);
  
-@@ -563,7 +576,7 @@ static void
+@@ -572,7 +576,7 @@ static void
  v3d_reset_performance_queries(struct v3d_cpu_job *job)
  {
  	struct v3d_performance_query_info *performance_query = &job->performance_query;
@@ -93570,7 +93616,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	struct v3d_dev *v3d = job->base.v3d;
  	struct v3d_perfmon *perfmon;
  
-@@ -593,7 +606,7 @@ v3d_write_performance_query_result(struct v3d_cpu_job *job, void *data,
+@@ -602,7 +606,7 @@ v3d_write_performance_query_result(struct v3d_cpu_job *job, void *data,
  {
  	struct v3d_performance_query_info *performance_query =
  						&job->performance_query;
@@ -93579,7 +93625,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	struct v3d_performance_query *perf_query =
  			&performance_query->queries[query];
  	struct v3d_dev *v3d = job->base.v3d;
-@@ -676,8 +689,6 @@ v3d_cpu_job_run(struct drm_sched_job *sched_job)
+@@ -685,8 +689,6 @@ v3d_cpu_job_run(struct drm_sched_job *sched_job)
  	struct v3d_cpu_job *job = to_cpu_job(sched_job);
  	struct v3d_dev *v3d = job->base.v3d;
  
@@ -93588,7 +93634,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	if (job->job_type >= ARRAY_SIZE(cpu_job_function)) {
  		DRM_DEBUG_DRIVER("Unknown CPU job: %d\n", job->job_type);
  		return NULL;
-@@ -853,7 +864,7 @@ static const struct drm_sched_backend_ops v3d_cache_clean_sched_ops = {
+@@ -862,7 +864,7 @@ static const struct drm_sched_backend_ops v3d_cache_clean_sched_ops = {
  static const struct drm_sched_backend_ops v3d_cpu_sched_ops = {
  	.run_job = v3d_cpu_job_run,
  	.timedout_job = v3d_generic_job_timedout,
@@ -93596,7 +93642,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
 +	.free_job = v3d_cpu_job_free
  };
  
- int
+ static int
 diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
 --- a/drivers/gpu/drm/v3d/v3d_submit.c
 +++ b/drivers/gpu/drm/v3d/v3d_submit.c
@@ -95122,132 +95168,14 @@ diff --git a/drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c b/drivers/gpu/drm/vc
 diff --git a/drivers/gpu/drm/vc4/vc4_bo.c b/drivers/gpu/drm/vc4/vc4_bo.c
 --- a/drivers/gpu/drm/vc4/vc4_bo.c
 +++ b/drivers/gpu/drm/vc4/vc4_bo.c
-@@ -251,7 +251,7 @@ void vc4_bo_add_to_purgeable_pool(struct vc4_bo *bo)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(bo->base.base.dev);
+@@ -1054,7 +1054,6 @@ static void vc4_bo_cache_destroy(struct drm_device *dev, void *unused)
+ 	cancel_work_sync(&vc4->bo_cache.time_work);
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
+ 	vc4_bo_cache_purge(dev);
+-	kfree(vc4->bo_cache.size_list);
  
- 	mutex_lock(&vc4->purgeable.lock);
-@@ -265,7 +265,7 @@ static void vc4_bo_remove_from_purgeable_pool_locked(struct vc4_bo *bo)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(bo->base.base.dev);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	/* list_del_init() is used here because the caller might release
-@@ -396,7 +396,7 @@ struct drm_gem_object *vc4_create_object(struct drm_device *dev, size_t size)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct vc4_bo *bo;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return ERR_PTR(-ENODEV);
- 
- 	bo = kzalloc(sizeof(*bo), GFP_KERNEL);
-@@ -427,7 +427,7 @@ struct vc4_bo *vc4_bo_create(struct drm_device *dev, size_t unaligned_size,
- 	struct drm_gem_dma_object *dma_obj;
- 	struct vc4_bo *bo;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return ERR_PTR(-ENODEV);
- 
- 	if (size == 0)
-@@ -496,7 +496,7 @@ int vc4_bo_dumb_create(struct drm_file *file_priv,
- 	struct vc4_bo *bo = NULL;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	ret = vc4_dumb_fixup_args(args);
-@@ -622,7 +622,7 @@ int vc4_bo_inc_usecnt(struct vc4_bo *bo)
- 	struct vc4_dev *vc4 = to_vc4_dev(bo->base.base.dev);
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	/* Fast path: if the BO is already retained by someone, no need to
-@@ -661,7 +661,7 @@ void vc4_bo_dec_usecnt(struct vc4_bo *bo)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(bo->base.base.dev);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	/* Fast path: if the BO is still retained by someone, no need to test
-@@ -790,7 +790,7 @@ int vc4_create_bo_ioctl(struct drm_device *dev, void *data,
- 	struct vc4_bo *bo = NULL;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	ret = vc4_grab_bin_bo(vc4, vc4file);
-@@ -820,7 +820,7 @@ int vc4_mmap_bo_ioctl(struct drm_device *dev, void *data,
- 	struct drm_vc4_mmap_bo *args = data;
- 	struct drm_gem_object *gem_obj;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	gem_obj = drm_gem_object_lookup(file_priv, args->handle);
-@@ -846,7 +846,7 @@ vc4_create_shader_bo_ioctl(struct drm_device *dev, void *data,
- 	struct vc4_bo *bo = NULL;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (args->size == 0)
-@@ -925,7 +925,7 @@ int vc4_set_tiling_ioctl(struct drm_device *dev, void *data,
- 	struct vc4_bo *bo;
- 	bool t_format;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (args->flags != 0)
-@@ -971,7 +971,7 @@ int vc4_get_tiling_ioctl(struct drm_device *dev, void *data,
- 	struct drm_gem_object *gem_obj;
- 	struct vc4_bo *bo;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (args->flags != 0 || args->modifier != 0)
-@@ -1014,7 +1014,7 @@ int vc4_bo_cache_init(struct drm_device *dev)
- 	int ret;
- 	int i;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	/* Create the initial set of BO labels that the kernel will
-@@ -1078,7 +1078,7 @@ int vc4_label_bo_ioctl(struct drm_device *dev, void *data,
- 	struct drm_gem_object *gem_obj;
- 	int ret = 0, label;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!args->len)
+ 	for (i = 0; i < vc4->num_labels; i++) {
+ 		if (vc4->bo_labels[i].num_allocated) {
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
@@ -95513,24 +95441,6 @@ diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
  	drm_crtc_handle_vblank(&crtc->base);
  	vc4_crtc_handle_page_flip(crtc);
  }
-@@ -1000,7 +1069,7 @@ static int vc4_async_page_flip(struct drm_crtc *crtc,
- 	struct vc4_bo *bo = to_vc4_bo(&dma_bo->base);
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	/*
-@@ -1043,7 +1112,7 @@ int vc4_page_flip(struct drm_crtc *crtc,
- 		struct drm_device *dev = crtc->dev;
- 		struct vc4_dev *vc4 = to_vc4_dev(dev);
- 
--		if (vc4->gen == VC4_GEN_5)
-+		if (vc4->gen > VC4_GEN_4)
- 			return vc5_async_page_flip(crtc, fb, event, flags);
- 		else
- 			return vc4_async_page_flip(crtc, fb, event, flags);
 @@ -1074,14 +1143,8 @@ void vc4_crtc_destroy_state(struct drm_crtc *crtc,
  	struct vc4_dev *vc4 = to_vc4_dev(crtc->dev);
  	struct vc4_crtc_state *vc4_state = to_vc4_crtc_state(state);
@@ -95724,41 +95634,14 @@ diff --git a/drivers/gpu/drm/vc4/vc4_dpi.c b/drivers/gpu/drm/vc4/vc4_dpi.c
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
-@@ -29,6 +29,7 @@
+@@ -30,6 +30,7 @@
  #include <linux/of_device.h>
  #include <linux/platform_device.h>
  #include <linux/pm_runtime.h>
 +#include <linux/dma-direct.h>
  
- #include <drm/drm_aperture.h>
  #include <drm/drm_atomic_helper.h>
-@@ -98,7 +99,7 @@ static int vc4_get_param_ioctl(struct drm_device *dev, void *data,
- 	if (args->pad != 0)
- 		return -EINVAL;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!vc4->v3d)
-@@ -147,7 +148,7 @@ static int vc4_open(struct drm_device *dev, struct drm_file *file)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct vc4_file *vc4file;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	vc4file = kzalloc(sizeof(*vc4file), GFP_KERNEL);
-@@ -165,7 +166,7 @@ static void vc4_close(struct drm_device *dev, struct drm_file *file)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct vc4_file *vc4file = file->driver_priv;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	if (vc4file->bin_bo_used)
+ #include <drm/drm_drv.h>
 @@ -175,6 +176,19 @@ static void vc4_close(struct drm_device *dev, struct drm_file *file)
  	kfree(vc4file);
  }
@@ -95836,8 +95719,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
 -		gen = VC4_GEN_4;
 +	gen = (enum vc4_gen)of_device_get_match_data(dev);
  
--	if (gen == VC4_GEN_5)
-+	if (gen > VC4_GEN_4)
+ 	if (gen > VC4_GEN_4)
  		driver = &vc5_drm_driver;
  	else
  		driver = &vc4_drm_driver;
@@ -95850,16 +95732,16 @@ diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
  	node = of_find_matching_node_and_match(NULL, vc4_dma_range_matches,
  					       NULL);
  	if (node) {
-@@ -360,7 +391,7 @@ static int vc4_drm_bind(struct device *dev)
- 	if (ret)
+@@ -363,7 +394,7 @@ static int vc4_drm_bind(struct device *dev)
  		goto err;
+ 	}
  
 -	if (firmware) {
 +	if (firmware && !firmware_kms()) {
  		ret = rpi_firmware_property(firmware,
  					    RPI_FIRMWARE_NOTIFY_DISPLAY_DONE,
  					    NULL, 0);
-@@ -378,16 +409,20 @@ static int vc4_drm_bind(struct device *dev)
+@@ -381,16 +412,20 @@ static int vc4_drm_bind(struct device *dev)
  	if (ret)
  		goto err;
  
@@ -95885,7 +95767,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
  
  	ret = drm_dev_register(drm, 0);
  	if (ret < 0)
-@@ -433,6 +468,7 @@ static struct platform_driver *const component_drivers[] = {
+@@ -436,6 +471,7 @@ static struct platform_driver *const component_drivers[] = {
  	&vc4_dsi_driver,
  	&vc4_txp_driver,
  	&vc4_crtc_driver,
@@ -95893,7 +95775,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
  	&vc4_v3d_driver,
  };
  
-@@ -458,9 +494,11 @@ static void vc4_platform_drm_shutdown(struct platform_device *pdev)
+@@ -461,9 +497,11 @@ static void vc4_platform_drm_shutdown(struct platform_device *pdev)
  }
  
  static const struct of_device_id vc4_of_match[] = {
@@ -96214,6 +96096,15 @@ diff --git a/drivers/gpu/drm/vc4/vc4_drv.h b/drivers/gpu/drm/vc4/vc4_drv.h
  int vc4_plane_create_additional_planes(struct drm_device *dev);
  u32 vc4_plane_write_dlist(struct drm_plane *plane, u32 __iomem *dlist);
  u32 vc4_plane_dlist_size(const struct drm_plane_state *state);
+@@ -1038,7 +1138,7 @@ void vc4_plane_async_set_fb(struct drm_plane *plane,
+ /* vc4_v3d.c */
+ extern struct platform_driver vc4_v3d_driver;
+ extern const struct of_device_id vc4_v3d_dt_match[];
+-int vc4_v3d_get_bin_slot(struct vc4_dev *vc4, long timeout);
++int vc4_v3d_get_bin_slot(struct vc4_dev *vc4);
+ int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used);
+ void vc4_v3d_bin_bo_put(struct vc4_dev *vc4);
+ int vc4_v3d_pm_get(struct vc4_dev *vc4);
 diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
 --- a/drivers/gpu/drm/vc4/vc4_dsi.c
 +++ b/drivers/gpu/drm/vc4/vc4_dsi.c
@@ -98691,114 +98582,25 @@ new file mode 100644
 diff --git a/drivers/gpu/drm/vc4/vc4_gem.c b/drivers/gpu/drm/vc4/vc4_gem.c
 --- a/drivers/gpu/drm/vc4/vc4_gem.c
 +++ b/drivers/gpu/drm/vc4/vc4_gem.c
-@@ -77,7 +77,7 @@ vc4_get_hang_state_ioctl(struct drm_device *dev, void *data,
- 	u32 i;
- 	int ret = 0;
+@@ -950,17 +950,11 @@ vc4_complete_exec(struct drm_device *dev, struct vc4_exec_info *exec)
+ 		drm_gem_object_put(&bo->base.base);
+ 	}
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!vc4->v3d) {
-@@ -392,7 +392,7 @@ vc4_wait_for_seqno(struct drm_device *dev, uint64_t seqno, uint64_t timeout_ns,
- 	unsigned long timeout_expire;
- 	DEFINE_WAIT(wait);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (vc4->finished_seqno >= seqno)
-@@ -477,7 +477,7 @@ vc4_submit_next_bin_job(struct drm_device *dev)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct vc4_exec_info *exec;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- again:
-@@ -525,7 +525,7 @@ vc4_submit_next_render_job(struct drm_device *dev)
- 	if (!exec)
- 		return;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	/* A previous RCL may have written to one of our textures, and
-@@ -546,7 +546,7 @@ vc4_move_job_to_render(struct drm_device *dev, struct vc4_exec_info *exec)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	bool was_empty = list_empty(&vc4->render_job_list);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	list_move_tail(&exec->head, &vc4->render_job_list);
-@@ -973,7 +973,7 @@ vc4_job_handle_completed(struct vc4_dev *vc4)
- 	unsigned long irqflags;
- 	struct vc4_seqno_cb *cb, *cb_temp;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
+-	/* Free up the allocation of any bin slots we used. Jobs that ran to
+-	 * completion had their slots released in vc4_irq_finish_render_job().
+-	 * Only jobs that never completed still have slots to be released here.
+-	 */
++	/* Free up the allocation of any bin slots we used. */
  	spin_lock_irqsave(&vc4->job_lock, irqflags);
-@@ -1012,7 +1012,7 @@ int vc4_queue_seqno_cb(struct drm_device *dev,
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	unsigned long irqflags;
+ 	vc4->bin_alloc_used &= ~exec->bin_slots;
+ 	spin_unlock_irqrestore(&vc4->job_lock, irqflags);
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	cb->func = func;
-@@ -1068,7 +1068,7 @@ vc4_wait_seqno_ioctl(struct drm_device *dev, void *data,
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct drm_vc4_wait_seqno *args = data;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	return vc4_wait_for_seqno_ioctl_helper(dev, args->seqno,
-@@ -1085,7 +1085,7 @@ vc4_wait_bo_ioctl(struct drm_device *dev, void *data,
- 	struct drm_gem_object *gem_obj;
- 	struct vc4_bo *bo;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (args->pad != 0)
-@@ -1134,7 +1134,7 @@ vc4_submit_cl_ioctl(struct drm_device *dev, void *data,
- 				  args->shader_rec_size,
- 				  args->bo_handle_count);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!vc4->v3d) {
-@@ -1270,7 +1270,7 @@ int vc4_gem_init(struct drm_device *dev)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	vc4->dma_fence_context = dma_fence_context_alloc(1);
-@@ -1329,7 +1329,7 @@ int vc4_gem_madvise_ioctl(struct drm_device *dev, void *data,
- 	struct vc4_bo *bo;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	switch (args->madv) {
+-	/* Let anyone waiting on the binner pool retry. */
+-	wake_up_all(&vc4->job_wait_queue);
+-
+ 	/* Release the reference on the binner BO if needed. */
+ 	if (exec->bin_bo_used)
+ 		vc4_v3d_bin_bo_put(vc4);
 diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
 --- a/drivers/gpu/drm/vc4/vc4_hdmi.c
 +++ b/drivers/gpu/drm/vc4/vc4_hdmi.c
@@ -98972,7 +98774,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  		   (vsync_pos ? 0 : VC4_HD_VID_CTL_VSYNC_LOW) |
  		   (hsync_pos ? 0 : VC4_HD_VID_CTL_HSYNC_LOW));
  
-@@ -1695,6 +1750,7 @@ vc4_hdmi_connector_clock_valid(const struct drm_connector *connector,
+@@ -1689,6 +1744,7 @@ vc4_hdmi_connector_clock_valid(const struct drm_connector *connector,
  static const struct drm_connector_hdmi_funcs vc4_hdmi_hdmi_connector_funcs = {
  	.tmds_char_rate_valid	= vc4_hdmi_connector_clock_valid,
  	.write_infoframe	= vc4_hdmi_write_infoframe,
@@ -98980,7 +98782,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  };
  
  #define WIFI_2_4GHz_CH1_MIN_FREQ	2400000000ULL
-@@ -1709,7 +1765,9 @@ static int vc4_hdmi_encoder_atomic_check(struct drm_encoder *encoder,
+@@ -1703,7 +1759,9 @@ static int vc4_hdmi_encoder_atomic_check(struct drm_encoder *encoder,
  	unsigned long long tmds_char_rate = mode->clock * 1000;
  	unsigned long long tmds_bit_rate;
  
@@ -98991,7 +98793,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  		if (mode->flags & DRM_MODE_FLAG_DBLCLK) {
  			/* Only try to fixup DBLCLK modes to get 480i and 576i
  			 * working.
-@@ -2109,18 +2167,33 @@ static int vc4_hdmi_audio_prepare(struct device *dev, void *data,
+@@ -2103,18 +2161,33 @@ static int vc4_hdmi_audio_prepare(struct device *dev, void *data,
  					     VC4_HDMI_AUDIO_PACKET_CEA_MASK);
  
  	/* Set the MAI threshold */
@@ -99027,7 +98829,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  
  	HDMI_WRITE(HDMI_MAI_CONFIG,
  		   VC4_HDMI_MAI_CONFIG_BIT_REVERSE |
-@@ -2199,8 +2272,23 @@ static int vc4_hdmi_audio_get_eld(struct device *dev, void *data,
+@@ -2193,8 +2266,23 @@ static int vc4_hdmi_audio_get_eld(struct device *dev, void *data,
  	return 0;
  }
  
@@ -99051,7 +98853,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	.prepare = vc4_hdmi_audio_prepare,
  	.audio_shutdown = vc4_hdmi_audio_shutdown,
  	.audio_startup = vc4_hdmi_audio_startup,
-@@ -2220,6 +2308,22 @@ static void vc4_hdmi_audio_codec_release(void *ptr)
+@@ -2214,6 +2302,22 @@ static void vc4_hdmi_audio_codec_release(void *ptr)
  	vc4_hdmi->audio.codec_pdev = NULL;
  }
  
@@ -99074,7 +98876,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
  {
  	const struct vc4_hdmi_register *mai_data =
-@@ -2228,7 +2332,7 @@ static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
+@@ -2222,7 +2326,7 @@ static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
  	struct snd_soc_card *card = &vc4_hdmi->audio.card;
  	struct device *dev = &vc4_hdmi->pdev->dev;
  	struct platform_device *codec_pdev;
@@ -99083,7 +98885,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	int index, len;
  	int ret;
  
-@@ -2264,22 +2368,18 @@ static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
+@@ -2258,22 +2362,18 @@ static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
  	}
  
  	/*
@@ -99110,7 +98912,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	vc4_hdmi->audio.dma_data.addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
  	vc4_hdmi->audio.dma_data.maxburst = 2;
  
-@@ -2349,6 +2449,8 @@ static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
+@@ -2343,6 +2443,8 @@ static int vc4_hdmi_audio_init(struct vc4_hdmi *vc4_hdmi)
  	dai_link->codecs->name = dev_name(&codec_pdev->dev);
  	dai_link->platforms->name = dev_name(dev);
  
@@ -99119,7 +98921,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	card->dai_link = dai_link;
  	card->num_links = 1;
  	card->name = vc4_hdmi->variant->card_name;
-@@ -2378,7 +2480,7 @@ static irqreturn_t vc4_hdmi_hpd_irq_thread(int irq, void *priv)
+@@ -2372,7 +2474,7 @@ static irqreturn_t vc4_hdmi_hpd_irq_thread(int irq, void *priv)
  	struct drm_connector *connector = &vc4_hdmi->connector;
  	struct drm_device *dev = connector->dev;
  
@@ -99128,9 +98930,9 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  		drm_connector_helper_hpd_irq_event(connector);
  
  	return IRQ_HANDLED;
-@@ -3126,6 +3228,9 @@ static int vc4_hdmi_runtime_suspend(struct device *dev)
- {
- 	struct vc4_hdmi *vc4_hdmi = dev_get_drvdata(dev);
+@@ -3125,6 +3227,9 @@ static int vc4_hdmi_runtime_suspend(struct device *dev)
+ 	HDMI_WRITE(HDMI_RAM_PACKET_CONFIG, 0);
+ 	spin_unlock_irqrestore(&vc4_hdmi->hw_lock, flags);
  
 +	clk_disable_unprepare(vc4_hdmi->audio_clock);
 +	/* we no longer require a minimum clock rate */
@@ -99138,7 +98940,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	clk_disable_unprepare(vc4_hdmi->hsm_clock);
  
  	return 0;
-@@ -3158,6 +3263,10 @@ static int vc4_hdmi_runtime_resume(struct device *dev)
+@@ -3156,6 +3261,10 @@ static int vc4_hdmi_runtime_resume(struct device *dev)
  		goto err_disable_clk;
  	}
  
@@ -99149,7 +98951,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	if (vc4_hdmi->variant->reset)
  		vc4_hdmi->variant->reset(vc4_hdmi);
  
-@@ -3210,6 +3319,8 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
+@@ -3212,6 +3321,8 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
  	if (ret)
  		return ret;
  
@@ -99158,7 +98960,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	spin_lock_init(&vc4_hdmi->hw_lock);
  	INIT_DELAYED_WORK(&vc4_hdmi->scrambling_work, vc4_hdmi_scrambling_wq);
  
-@@ -3246,7 +3357,7 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
+@@ -3248,7 +3359,7 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
  	vc4_hdmi->ddc = of_find_i2c_adapter_by_node(ddc_node);
  	of_node_put(ddc_node);
  	if (!vc4_hdmi->ddc) {
@@ -99167,7 +98969,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  		return -EPROBE_DEFER;
  	}
  
-@@ -3278,7 +3389,9 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
+@@ -3280,7 +3391,9 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
  		return ret;
  
  	if ((of_device_is_compatible(dev->of_node, "brcm,bcm2711-hdmi0") ||
@@ -99178,7 +98980,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	    HDMI_READ(HDMI_VID_CTL) & VC4_HD_VID_CTL_ENABLE) {
  		clk_prepare_enable(vc4_hdmi->pixel_clock);
  		clk_prepare_enable(vc4_hdmi->hsm_clock);
-@@ -3320,8 +3433,16 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
+@@ -3322,8 +3435,16 @@ static int vc4_hdmi_bind(struct device *dev, struct device *master, void *data)
  	return ret;
  }
  
@@ -99195,7 +98997,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  };
  
  static int vc4_hdmi_dev_probe(struct platform_device *pdev)
-@@ -3368,6 +3489,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi0_variant = {
+@@ -3370,6 +3491,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi0_variant = {
  		PHY_LANE_CK,
  	},
  	.unsupported_odd_h_timings	= true,
@@ -99203,7 +99005,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	.external_irq_controller	= true,
  
  	.init_resources		= vc5_hdmi_init_resources,
-@@ -3397,6 +3519,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi1_variant = {
+@@ -3399,6 +3521,7 @@ static const struct vc4_hdmi_variant bcm2711_hdmi1_variant = {
  		PHY_LANE_2,
  	},
  	.unsupported_odd_h_timings	= true,
@@ -99211,7 +99013,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	.external_irq_controller	= true,
  
  	.init_resources		= vc5_hdmi_init_resources,
-@@ -3412,10 +3535,68 @@ static const struct vc4_hdmi_variant bcm2711_hdmi1_variant = {
+@@ -3414,10 +3537,68 @@ static const struct vc4_hdmi_variant bcm2711_hdmi1_variant = {
  	.hp_detect		= vc5_hdmi_hp_detect,
  };
  
@@ -102091,51 +101893,26 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hvs.c b/drivers/gpu/drm/vc4/vc4_hvs.c
 diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
 --- a/drivers/gpu/drm/vc4/vc4_irq.c
 +++ b/drivers/gpu/drm/vc4/vc4_irq.c
-@@ -263,7 +263,7 @@ vc4_irq_enable(struct drm_device *dev)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+@@ -74,7 +74,7 @@ vc4_overflow_mem_work(struct work_struct *work)
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
+ 	bo = vc4->bin_bo;
  
- 	if (!vc4->v3d)
-@@ -280,7 +280,7 @@ vc4_irq_disable(struct drm_device *dev)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+-	bin_bo_slot = vc4_v3d_get_bin_slot(vc4, msecs_to_jiffies(500));
++	bin_bo_slot = vc4_v3d_get_bin_slot(vc4);
+ 	if (bin_bo_slot < 0) {
+ 		drm_err(&vc4->base, "Couldn't allocate binner overflow mem\n");
+ 		goto complete;
+@@ -165,10 +165,6 @@ vc4_irq_finish_render_job(struct drm_device *dev)
+ 	trace_vc4_rcl_end_irq(dev, exec->seqno);
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
+ 	vc4->finished_seqno++;
+-
+-	vc4->bin_alloc_used &= ~exec->bin_slots;
+-	exec->bin_slots = 0;
+-
+ 	list_move_tail(&exec->head, &vc4->job_done_list);
  
- 	if (!vc4->v3d)
-@@ -303,7 +303,7 @@ int vc4_irq_install(struct drm_device *dev, int irq)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (irq == IRQ_NOTCONNECTED)
-@@ -324,7 +324,7 @@ void vc4_irq_uninstall(struct drm_device *dev)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	vc4_irq_disable(dev);
-@@ -337,7 +337,7 @@ void vc4_irq_reset(struct drm_device *dev)
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	unsigned long irqflags;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	/* Acknowledge any stale IRQs. */
+ 	nextbin = vc4_first_bin_job(vc4);
 diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
 --- a/drivers/gpu/drm/vc4/vc4_kms.c
 +++ b/drivers/gpu/drm/vc4/vc4_kms.c
@@ -102402,15 +102179,6 @@ diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
  	hvs_state = vc4_hvs_get_new_global_state(state);
  	if (WARN_ON(IS_ERR(hvs_state)))
  		return PTR_ERR(hvs_state);
-@@ -461,7 +559,7 @@ static struct drm_framebuffer *vc4_fb_create(struct drm_device *dev,
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct drm_mode_fb_cmd2 mode_cmd_local;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return ERR_PTR(-ENODEV);
- 
- 	/* If the user didn't specify a modifier, use the
 @@ -586,17 +684,26 @@ static int vc4_load_tracker_atomic_check(struct drm_atomic_state *state)
  	for_each_oldnew_plane_in_state(state, plane, old_plane_state,
  				       new_plane_state, i) {
@@ -102475,96 +102243,6 @@ diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
 diff --git a/drivers/gpu/drm/vc4/vc4_perfmon.c b/drivers/gpu/drm/vc4/vc4_perfmon.c
 --- a/drivers/gpu/drm/vc4/vc4_perfmon.c
 +++ b/drivers/gpu/drm/vc4/vc4_perfmon.c
-@@ -23,7 +23,7 @@ void vc4_perfmon_get(struct vc4_perfmon *perfmon)
- 		return;
- 
- 	vc4 = perfmon->dev;
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	refcount_inc(&perfmon->refcnt);
-@@ -37,7 +37,7 @@ void vc4_perfmon_put(struct vc4_perfmon *perfmon)
- 		return;
- 
- 	vc4 = perfmon->dev;
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	if (refcount_dec_and_test(&perfmon->refcnt))
-@@ -49,7 +49,7 @@ void vc4_perfmon_start(struct vc4_dev *vc4, struct vc4_perfmon *perfmon)
- 	unsigned int i;
- 	u32 mask;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	if (WARN_ON_ONCE(!perfmon || vc4->active_perfmon))
-@@ -69,7 +69,7 @@ void vc4_perfmon_stop(struct vc4_dev *vc4, struct vc4_perfmon *perfmon,
- {
- 	unsigned int i;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	if (WARN_ON_ONCE(!vc4->active_perfmon ||
-@@ -90,7 +90,7 @@ struct vc4_perfmon *vc4_perfmon_find(struct vc4_file *vc4file, int id)
- 	struct vc4_dev *vc4 = vc4file->dev;
- 	struct vc4_perfmon *perfmon;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return NULL;
- 
- 	mutex_lock(&vc4file->perfmon.lock);
-@@ -105,7 +105,7 @@ void vc4_perfmon_open_file(struct vc4_file *vc4file)
- {
- 	struct vc4_dev *vc4 = vc4file->dev;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	mutex_init(&vc4file->perfmon.lock);
-@@ -131,7 +131,7 @@ void vc4_perfmon_close_file(struct vc4_file *vc4file)
- {
- 	struct vc4_dev *vc4 = vc4file->dev;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	mutex_lock(&vc4file->perfmon.lock);
-@@ -151,7 +151,7 @@ int vc4_perfmon_create_ioctl(struct drm_device *dev, void *data,
- 	unsigned int i;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!vc4->v3d) {
-@@ -205,7 +205,7 @@ int vc4_perfmon_destroy_ioctl(struct drm_device *dev, void *data,
- 	struct drm_vc4_perfmon_destroy *req = data;
- 	struct vc4_perfmon *perfmon;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!vc4->v3d) {
-@@ -233,7 +233,7 @@ int vc4_perfmon_get_values_ioctl(struct drm_device *dev, void *data,
- 	struct vc4_perfmon *perfmon;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (!vc4->v3d) {
 @@ -241,11 +241,7 @@ int vc4_perfmon_get_values_ioctl(struct drm_device *dev, void *data,
  		return -ENODEV;
  	}
@@ -105033,18 +104711,6 @@ diff --git a/drivers/gpu/drm/vc4/vc4_regs.h b/drivers/gpu/drm/vc4/vc4_regs.h
 +#define SCALER6_PTR2_FETCH_COUNT_MASK		VC4_MASK(26, 16)
 +
  #endif /* VC4_REGS_H */
-diff --git a/drivers/gpu/drm/vc4/vc4_render_cl.c b/drivers/gpu/drm/vc4/vc4_render_cl.c
---- a/drivers/gpu/drm/vc4/vc4_render_cl.c
-+++ b/drivers/gpu/drm/vc4/vc4_render_cl.c
-@@ -599,7 +599,7 @@ int vc4_get_rcl(struct drm_device *dev, struct vc4_exec_info *exec)
- 	bool has_bin = args->bin_cl_size != 0;
- 	int ret;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	if (args->min_x_tile > args->max_x_tile ||
 diff --git a/drivers/gpu/drm/vc4/vc4_txp.c b/drivers/gpu/drm/vc4/vc4_txp.c
 --- a/drivers/gpu/drm/vc4/vc4_txp.c
 +++ b/drivers/gpu/drm/vc4/vc4_txp.c
@@ -105319,52 +104985,82 @@ diff --git a/drivers/gpu/drm/vc4/vc4_txp.c b/drivers/gpu/drm/vc4/vc4_txp.c
 diff --git a/drivers/gpu/drm/vc4/vc4_v3d.c b/drivers/gpu/drm/vc4/vc4_v3d.c
 --- a/drivers/gpu/drm/vc4/vc4_v3d.c
 +++ b/drivers/gpu/drm/vc4/vc4_v3d.c
-@@ -127,7 +127,7 @@ static int vc4_v3d_debugfs_ident(struct seq_file *m, void *unused)
- int
- vc4_v3d_pm_get(struct vc4_dev *vc4)
+@@ -9,7 +9,6 @@
+ #include <linux/component.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+-#include <linux/timer.h>
+ 
+ #include "vc4_drv.h"
+ #include "vc4_regs.h"
+@@ -171,42 +170,46 @@ static void vc4_v3d_init_hw(struct drm_device *dev)
+ 	V3D_WRITE(V3D_VPMBASE, 0);
+ }
+ 
+-static int bin_slot_try_alloc(struct vc4_dev *vc4)
++int vc4_v3d_get_bin_slot(struct vc4_dev *vc4)
  {
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
++	struct drm_device *dev = &vc4->base;
++	unsigned long irqflags;
+ 	int slot;
++	uint64_t seqno = 0;
++	struct vc4_exec_info *exec;
+ 
+-	guard(spinlock_irqsave)(&vc4->job_lock);
 +	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
++		return -ENODEV;
  
- 	mutex_lock(&vc4->power_lock);
-@@ -148,7 +148,7 @@ vc4_v3d_pm_get(struct vc4_dev *vc4)
- void
- vc4_v3d_pm_put(struct vc4_dev *vc4)
- {
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
++try_again:
++	spin_lock_irqsave(&vc4->job_lock, irqflags);
+ 	slot = ffs(~vc4->bin_alloc_used);
+ 	if (slot != 0) {
+ 		/* Switch from ffs() bit index to a 0-based index. */
+ 		slot--;
+ 		vc4->bin_alloc_used |= BIT(slot);
+-	} else {
+-		slot = -ENOMEM;
++		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
++		return slot;
+ 	}
  
- 	mutex_lock(&vc4->power_lock);
-@@ -178,7 +178,7 @@ int vc4_v3d_get_bin_slot(struct vc4_dev *vc4)
- 	uint64_t seqno = 0;
- 	struct vc4_exec_info *exec;
+-	return slot;
+-}
++	/* Couldn't find an open slot.  Wait for render to complete
++	 * and try again.
++	 */
++	exec = vc4_last_render_job(vc4);
++	if (exec)
++		seqno = exec->seqno;
++	spin_unlock_irqrestore(&vc4->job_lock, irqflags);
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
+-int vc4_v3d_get_bin_slot(struct vc4_dev *vc4, long timeout)
+-{
+-	int slot;
+-	long ret;
++	if (seqno) {
++		int ret = vc4_wait_for_seqno(dev, seqno, ~0ull, true);
  
- try_again:
-@@ -325,7 +325,7 @@ int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used)
- {
- 	int ret = 0;
+-	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
+-		return -ENODEV;
++		if (ret == 0)
++			goto try_again;
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
+-	/* If the pool is full, wait for a job to release its slots. */
+-	ret = wait_event_interruptible_timeout(vc4->job_wait_queue,
+-					       (slot = bin_slot_try_alloc(vc4)) >= 0,
+-					       timeout);
+-	if (ret < 0)
+ 		return ret;
+-	if (ret == 0)
+-		return -ENOMEM;
++	}
  
- 	mutex_lock(&vc4->bin_bo_lock);
-@@ -360,7 +360,7 @@ static void bin_bo_release(struct kref *ref)
+-	return slot;
++	return -ENOMEM;
+ }
  
- void vc4_v3d_bin_bo_put(struct vc4_dev *vc4)
- {
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
- 	mutex_lock(&vc4->bin_bo_lock);
-@@ -376,6 +376,8 @@ static int vc4_v3d_runtime_suspend(struct device *dev)
+ /*
+@@ -373,6 +376,8 @@ static int vc4_v3d_runtime_suspend(struct device *dev)
  
  	vc4_irq_disable(&vc4->base);
  
@@ -105373,57 +105069,34 @@ diff --git a/drivers/gpu/drm/vc4/vc4_v3d.c b/drivers/gpu/drm/vc4/vc4_v3d.c
  	clk_disable_unprepare(v3d->clk);
  
  	return 0;
+@@ -492,15 +497,8 @@ static void vc4_v3d_unbind(struct device *dev, struct device *master,
+ 	struct drm_device *drm = data;
+ 	struct vc4_dev *vc4 = to_vc4_dev(drm);
+ 
+-	/* A straggler vc4_reset() re-enables the interrupt. */
+-	timer_shutdown_sync(&vc4->hangcheck.timer);
+-	cancel_work_sync(&vc4->hangcheck.reset_work);
+-
+ 	vc4_irq_uninstall(drm);
+ 
+-	/* Flush rather than cancel, so queued completions release their jobs. */
+-	flush_work(&vc4->job_done_work);
+-
+ 	/* Disable the binner's overflow memory address, so the next
+ 	 * driver probe (if any) doesn't try to reuse our old
+ 	 * allocation.
 diff --git a/drivers/gpu/drm/vc4/vc4_validate.c b/drivers/gpu/drm/vc4/vc4_validate.c
 --- a/drivers/gpu/drm/vc4/vc4_validate.c
 +++ b/drivers/gpu/drm/vc4/vc4_validate.c
-@@ -109,7 +109,7 @@ vc4_use_bo(struct vc4_exec_info *exec, uint32_t hindex)
- 	struct drm_gem_dma_object *obj;
- 	struct vc4_bo *bo;
+@@ -404,7 +404,7 @@ validate_tile_binning_config(VALIDATE_ARGS)
+ 		return -EINVAL;
+ 	}
  
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return NULL;
- 
- 	if (hindex >= exec->bo_count) {
-@@ -169,7 +169,7 @@ vc4_check_tex_size(struct vc4_exec_info *exec, struct drm_gem_dma_object *fbo,
- 	uint32_t utile_w = utile_width(cpp);
- 	uint32_t utile_h = utile_height(cpp);
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return false;
- 
- 	/* The shaded vertex format stores signed 12.4 fixed point
-@@ -512,7 +512,7 @@ vc4_validate_bin_cl(struct drm_device *dev,
- 	uint32_t dst_offset = 0;
- 	uint32_t src_offset = 0;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	while (src_offset < len) {
-@@ -959,7 +959,7 @@ vc4_validate_shader_recs(struct drm_device *dev,
- 	uint32_t i;
- 	int ret = 0;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
- 	for (i = 0; i < exec->shader_state_count; i++) {
-diff --git a/drivers/gpu/drm/vc4/vc4_validate_shaders.c b/drivers/gpu/drm/vc4/vc4_validate_shaders.c
---- a/drivers/gpu/drm/vc4/vc4_validate_shaders.c
-+++ b/drivers/gpu/drm/vc4/vc4_validate_shaders.c
-@@ -787,7 +787,7 @@ vc4_validate_shader(struct drm_gem_dma_object *shader_obj)
- 	struct vc4_validated_shader_info *validated_shader = NULL;
- 	struct vc4_shader_validation_state validation_state;
- 
--	if (WARN_ON_ONCE(vc4->gen == VC4_GEN_5))
-+	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return NULL;
- 
- 	memset(&validation_state, 0, sizeof(validation_state));
+-	bin_slot = vc4_v3d_get_bin_slot(vc4, MAX_SCHEDULE_TIMEOUT);
++	bin_slot = vc4_v3d_get_bin_slot(vc4);
+ 	if (bin_slot < 0) {
+ 		if (bin_slot != -EINTR && bin_slot != -ERESTARTSYS) {
+ 			drm_err(dev, "Failed to allocate binner memory: %d\n",
 diff --git a/drivers/gpu/drm/vc4/vc4_vec.c b/drivers/gpu/drm/vc4/vc4_vec.c
 --- a/drivers/gpu/drm/vc4/vc4_vec.c
 +++ b/drivers/gpu/drm/vc4/vc4_vec.c
@@ -105854,7 +105527,7 @@ diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
  #define USB_VENDOR_ID_BELKIN		0x050d
  #define USB_DEVICE_ID_FLIP_KVM		0x3201
  
-@@ -1485,6 +1488,9 @@
+@@ -1488,6 +1491,9 @@
  #define USB_VENDOR_ID_XIAOMI		0x2717
  #define USB_DEVICE_ID_MI_SILENT_MOUSE	0x5014
  
@@ -105875,7 +105548,7 @@ diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_MULTI_TOUCH), HID_QUIRK_MULTI_INPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE), HID_QUIRK_ALWAYS_POLL },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE2), HID_QUIRK_ALWAYS_POLL },
-@@ -218,6 +219,7 @@ static const struct hid_device_id hid_quirks[] = {
+@@ -219,6 +220,7 @@ static const struct hid_device_id hid_quirks[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_WISEGROUP, USB_DEVICE_ID_QUAD_USB_JOYPAD), HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_XIN_MO, USB_DEVICE_ID_XIN_MO_DUAL_ARCADE), HID_QUIRK_MULTI_INPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_GROUP_AUDIO), HID_QUIRK_NOGET },
@@ -106236,15 +105909,15 @@ diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
  		return 0;
  
  	default:
-@@ -470,6 +481,7 @@ static void pwm_fan_cleanup(void *__ctx)
+@@ -469,6 +480,7 @@ static void pwm_fan_cleanup(void *__ctx)
  	/* Switch off everything */
  	ctx->enable_mode = pwm_disable_reg_disable;
  	pwm_fan_power_off(ctx, true);
 +	iounmap(ctx->rpm_regbase);
  }
  
- static int pwm_fan_probe(struct platform_device *pdev)
-@@ -542,10 +554,23 @@ static int pwm_fan_probe(struct platform_device *pdev)
+ static void pwm_fan_timer_cleanup(void *__ctx)
+@@ -548,10 +560,23 @@ static int pwm_fan_probe(struct platform_device *pdev)
  		return ret;
  
  	ctx->tach_count = platform_irq_count(pdev);
@@ -106269,7 +105942,7 @@ diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
  
  	if (ctx->tach_count) {
  		channel_count++;	/* We also have a FAN channel. */
-@@ -576,12 +601,24 @@ static int pwm_fan_probe(struct platform_device *pdev)
+@@ -582,12 +607,24 @@ static int pwm_fan_probe(struct platform_device *pdev)
  
  		device_property_read_u32_array(dev, "pulses-per-revolution",
  					       ctx->pulses_per_revolution, ctx->tach_count);
@@ -106296,7 +105969,7 @@ diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
  
  	channels[0] = HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT | HWMON_PWM_ENABLE);
  
-@@ -617,6 +654,8 @@ static int pwm_fan_probe(struct platform_device *pdev)
+@@ -627,6 +664,8 @@ static int pwm_fan_probe(struct platform_device *pdev)
  		ctx->sample_start = ktime_get();
  		mod_timer(&ctx->rpm_timer, jiffies + HZ);
  
@@ -106305,7 +105978,7 @@ diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
  		channels[1] = &ctx->fan_channel;
  	}
  
-@@ -627,12 +666,13 @@ static int pwm_fan_probe(struct platform_device *pdev)
+@@ -637,12 +676,13 @@ static int pwm_fan_probe(struct platform_device *pdev)
  						     ctx, &ctx->info, NULL);
  	if (IS_ERR(hwmon)) {
  		dev_err(dev, "Failed to register hwmon device\n");
@@ -106321,7 +105994,7 @@ diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
  
  	ctx->pwm_fan_state = ctx->pwm_fan_max_state;
  	if (IS_ENABLED(CONFIG_THERMAL)) {
-@@ -643,12 +683,17 @@ static int pwm_fan_probe(struct platform_device *pdev)
+@@ -653,12 +693,17 @@ static int pwm_fan_probe(struct platform_device *pdev)
  			dev_err(dev,
  				"Failed to register pwm-fan as cooling device: %d\n",
  				ret);
@@ -139439,7 +139112,7 @@ new file mode 100644
 diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
 --- a/drivers/media/platform/broadcom/bcm2835-unicam.c
 +++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
-@@ -2711,7 +2711,7 @@ static void unicam_remove(struct platform_device *pdev)
+@@ -2713,7 +2713,7 @@ static void unicam_remove(struct platform_device *pdev)
  }
  
  static const struct of_device_id unicam_of_match[] = {
@@ -152805,7 +152478,7 @@ diff --git a/drivers/misc/rp1-pio.c b/drivers/misc/rp1-pio.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/misc/rp1-pio.c
-@@ -0,0 +1,1423 @@
+@@ -0,0 +1,1429 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * PIO driver for RP1
@@ -152858,7 +152531,9 @@ new file mode 100644
 +#define RP1_PIO_FIFO_RX2	0x18
 +#define RP1_PIO_FIFO_RX3	0x1c
 +
-+#define RP1_PIO_DMACTRL_DEFAULT	0x80000104
++#define RP1_PIO_FIFO_DEPTH	8
++
++#define RP1_PIO_DMACTRL_DEFAULT	0x80000100
 +
 +#define HANDLER(_n, _f) \
 +	[_IOC_NR(PIO_IOC_ ## _n)] = { #_n, rp1_pio_ ## _f, _IOC_SIZE(PIO_IOC_ ## _n) }
@@ -153495,6 +153170,8 @@ new file mode 100644
 +	config.direction = (dir == RP1_PIO_DIR_TO_SM) ? DMA_MEM_TO_DEV : DMA_DEV_TO_MEM;
 +	dma_caps.max_burst = 4;
 +	dma_get_slave_caps(dma->chan, &dma_caps);
++	if (dma_caps.max_burst > RP1_PIO_FIFO_DEPTH)
++		dma_caps.max_burst = RP1_PIO_FIFO_DEPTH;
 +	if (dir == RP1_PIO_DIR_TO_SM)
 +		config.dst_maxburst = dma_caps.max_burst;
 +	else
@@ -153506,9 +153183,11 @@ new file mode 100644
 +
 +	set_dmactrl_args.sm = sm;
 +	set_dmactrl_args.is_tx = (dir == RP1_PIO_DIR_TO_SM);
-+	set_dmactrl_args.ctrl = RP1_PIO_DMACTRL_DEFAULT;
 +	if (dir == RP1_PIO_DIR_FROM_SM)
-+		set_dmactrl_args.ctrl = (RP1_PIO_DMACTRL_DEFAULT & ~0x1f) | 1;
++		set_dmactrl_args.ctrl = RP1_PIO_DMACTRL_DEFAULT | config.src_maxburst;
++	else
++		set_dmactrl_args.ctrl = RP1_PIO_DMACTRL_DEFAULT |
++					(RP1_PIO_FIFO_DEPTH - config.dst_maxburst);
 +
 +	ret = rp1_pio_sm_set_dmactrl(client, &set_dmactrl_args);
 +	if (ret)
@@ -155119,7 +154798,7 @@ diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
 diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
 --- a/drivers/mmc/core/queue.c
 +++ b/drivers/mmc/core/queue.c
-@@ -271,6 +271,11 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+@@ -277,6 +277,11 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
  			spin_unlock_irq(&mq->lock);
  			return BLK_STS_RESOURCE;
  		}
@@ -155131,7 +154810,7 @@ diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
  		break;
  	default:
  		/*
-@@ -287,6 +292,8 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+@@ -293,6 +298,8 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
  	/* Parallel dispatch of requests is not supported at the moment */
  	mq->busy = true;
  
@@ -155140,7 +154819,7 @@ diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
  	mq->in_flight[issue_type] += 1;
  	get_card = (mmc_tot_in_flight(mq) == 1);
  	cqe_retune_ok = (mmc_cqe_qcnt(mq) == 1);
-@@ -326,6 +333,8 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+@@ -332,6 +339,8 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
  		bool put_card = false;
  
  		spin_lock_irq(&mq->lock);
@@ -160817,7 +160496,7 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  
  static inline void bcmgenet_writel(u32 value, void __iomem *offset)
  {
-@@ -2504,6 +2510,11 @@ static void reset_umac(struct bcmgenet_priv *priv)
+@@ -2520,6 +2526,11 @@ static void reset_umac(struct bcmgenet_priv *priv)
  	bcmgenet_rbuf_ctrl_set(priv, 0);
  	udelay(10);
  
@@ -160829,7 +160508,7 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  	/* issue soft reset and disable MAC while updating its registers */
  	spin_lock_bh(&priv->reg_lock);
  	bcmgenet_umac_writel(priv, CMD_SW_RESET, UMAC_CMD);
-@@ -2666,7 +2677,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
+@@ -2682,7 +2693,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
  
  	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_PROD_INDEX);
  	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_CONS_INDEX);
@@ -160838,7 +160517,7 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  	/* Disable rate control for now */
  	bcmgenet_tdma_ring_writel(priv, index, flow_period_val,
  				  TDMA_FLOW_PERIOD);
-@@ -3344,6 +3355,17 @@ static int bcmgenet_open(struct net_device *dev)
+@@ -3360,6 +3371,17 @@ static int bcmgenet_open(struct net_device *dev)
  
  	bcmgenet_phy_pause_set(dev, priv->rx_pause, priv->tx_pause);
  
@@ -160856,18 +160535,14 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  	bcmgenet_netif_start(dev);
  
  	netif_tx_start_all_queues(dev);
-@@ -4066,8 +4088,10 @@ static int bcmgenet_probe(struct platform_device *pdev)
- 	netif_set_real_num_rx_queues(priv->dev, priv->hw_params->rx_queues + 1);
- 
- 	/* Set default coalescing parameters */
--	for (i = 0; i <= priv->hw_params->rx_queues; i++)
-+	for (i = 0; i <= priv->hw_params->rx_queues; i++) {
+@@ -4089,6 +4111,7 @@ static int bcmgenet_probe(struct platform_device *pdev)
+ 		priv->rx_rings[i].priv = priv;
+ 		priv->rx_rings[i].index = i;
  		priv->rx_rings[i].rx_max_coalesced_frames = 1;
 +		priv->rx_rings[i].rx_coalesce_usecs = 50;
-+	}
+ 	}
  
  	/* Initialize u64 stats seq counter for 32bit machines */
- 	for (i = 0; i <= priv->hw_params->rx_queues; i++)
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.h b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
@@ -161031,7 +160706,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  
  		macb_writel(bp, NCR, ctrl | MACB_BIT(RE));
  
-@@ -2033,8 +2056,9 @@ static irqreturn_t macb_interrupt(int irq, void *dev_id)
+@@ -2030,8 +2053,9 @@ static irqreturn_t macb_interrupt(int irq, void *dev_id)
  				queue_writel(queue, ISR, MACB_BIT(TCOMP) |
  							 MACB_BIT(TXUBR));
  
@@ -161042,7 +160717,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  				wmb(); // ensure softirq can see update
  			}
  
-@@ -2490,6 +2514,11 @@ static netdev_tx_t macb_start_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -2484,6 +2508,11 @@ static netdev_tx_t macb_start_xmit(struct sk_buff *skb, struct net_device *dev)
  	skb_tx_timestamp(skb);
  
  	spin_lock(&bp->lock);
@@ -161054,7 +160729,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  	macb_writel(bp, NCR, macb_readl(bp, NCR) | MACB_BIT(TSTART));
  	spin_unlock(&bp->lock);
  
-@@ -2919,6 +2948,37 @@ static void macb_configure_dma(struct macb *bp)
+@@ -2913,6 +2942,37 @@ static void macb_configure_dma(struct macb *bp)
  	}
  }
  
@@ -161092,7 +160767,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  static void macb_init_hw(struct macb *bp)
  {
  	u32 config;
-@@ -2947,6 +3007,11 @@ static void macb_init_hw(struct macb *bp)
+@@ -2941,6 +3001,11 @@ static void macb_init_hw(struct macb *bp)
  	if (bp->caps & MACB_CAPS_JUMBO)
  		bp->rx_frm_len_mask = MACB_RX_JFRMLEN_MASK;
  
@@ -161104,7 +160779,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  	macb_configure_dma(bp);
  
  	/* Enable RX partial store and forward and set watermark */
-@@ -3314,6 +3379,52 @@ static void gem_get_ethtool_strings(struct net_device *dev, u32 sset, u8 *p)
+@@ -3308,6 +3373,52 @@ static void gem_get_ethtool_strings(struct net_device *dev, u32 sset, u8 *p)
  	}
  }
  
@@ -161157,7 +160832,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  static struct net_device_stats *macb_get_stats(struct net_device *dev)
  {
  	struct macb *bp = netdev_priv(dev);
-@@ -3901,6 +4012,8 @@ static const struct ethtool_ops macb_ethtool_ops = {
+@@ -3895,6 +4006,8 @@ static const struct ethtool_ops macb_ethtool_ops = {
  };
  
  static const struct ethtool_ops gem_ethtool_ops = {
@@ -161166,7 +160841,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  	.get_regs_len		= macb_get_regs_len,
  	.get_regs		= macb_get_regs,
  	.get_wol		= macb_get_wol,
-@@ -3910,6 +4023,8 @@ static const struct ethtool_ops gem_ethtool_ops = {
+@@ -3904,6 +4017,8 @@ static const struct ethtool_ops gem_ethtool_ops = {
  	.get_ethtool_stats	= gem_get_ethtool_stats,
  	.get_strings		= gem_get_ethtool_strings,
  	.get_sset_count		= gem_get_sset_count,
@@ -161175,7 +160850,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  	.get_link_ksettings     = macb_get_link_ksettings,
  	.set_link_ksettings     = macb_set_link_ksettings,
  	.get_ringparam		= macb_get_ringparam,
-@@ -5080,6 +5195,17 @@ static const struct macb_config versal_config = {
+@@ -5074,6 +5189,17 @@ static const struct macb_config versal_config = {
  	.usrio = &macb_default_usrio,
  };
  
@@ -161193,7 +160868,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  static const struct of_device_id macb_dt_ids[] = {
  	{ .compatible = "cdns,at91sam9260-macb", .data = &at91sam9260_config },
  	{ .compatible = "cdns,macb" },
-@@ -5100,6 +5226,7 @@ static const struct of_device_id macb_dt_ids[] = {
+@@ -5094,6 +5220,7 @@ static const struct of_device_id macb_dt_ids[] = {
  	{ .compatible = "microchip,mpfs-macb", .data = &mpfs_config },
  	{ .compatible = "microchip,sama7g5-gem", .data = &sama7g5_gem_config },
  	{ .compatible = "microchip,sama7g5-emac", .data = &sama7g5_emac_config },
@@ -161201,7 +160876,7 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
  	{ .compatible = "xlnx,zynqmp-gem", .data = &zynqmp_config},
  	{ .compatible = "xlnx,zynq-gem", .data = &zynq_config },
  	{ .compatible = "xlnx,versal-gem", .data = &versal_config},
-@@ -5231,6 +5358,11 @@ static int macb_probe(struct platform_device *pdev)
+@@ -5225,6 +5352,11 @@ static int macb_probe(struct platform_device *pdev)
  			}
  		}
  	}
@@ -161212,8 +160887,8 @@ diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cad
 +
  	spin_lock_init(&bp->lock);
  	spin_lock_init(&bp->stats_lock);
- 
-@@ -5291,6 +5423,27 @@ static int macb_probe(struct platform_device *pdev)
+ 	spin_lock_init(&bp->tsu_clk_lock);
+@@ -5286,6 +5418,27 @@ static int macb_probe(struct platform_device *pdev)
  	else
  		bp->phy_interface = interface;
  
@@ -161288,9 +160963,9 @@ diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
 +	 If you are using a board with the MXL86110 PHY connected to your
 +	 Ethernet MAC, you should enable this option.
 +
- config MEDIATEK_GE_PHY
- 	tristate "MediaTek Gigabit Ethernet PHYs"
- 	help
+ source "drivers/net/phy/mediatek/Kconfig"
+ 
+ config MICREL_PHY
 diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
 --- a/drivers/net/phy/Makefile
 +++ b/drivers/net/phy/Makefile
@@ -161299,9 +160974,9 @@ diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
  obj-$(CONFIG_MARVELL_88X2222_PHY)	+= marvell-88x2222.o
  obj-$(CONFIG_MAXLINEAR_GPHY)	+= mxl-gpy.o
 +obj-$(CONFIG_MAXLINEAR_86110_PHY)	+= mxl-86110.o
- obj-$(CONFIG_MEDIATEK_GE_PHY)	+= mediatek-ge.o
- obj-$(CONFIG_MEDIATEK_GE_SOC_PHY)	+= mediatek-ge-soc.o
+ obj-y				+= mediatek/
  obj-$(CONFIG_MESON_GXL_PHY)	+= meson-gxl.o
+ obj-$(CONFIG_MICREL_KS8995MA)	+= spi_ks8995.o
 diff --git a/drivers/net/phy/bcm-phy-ptp.c b/drivers/net/phy/bcm-phy-ptp.c
 --- a/drivers/net/phy/bcm-phy-ptp.c
 +++ b/drivers/net/phy/bcm-phy-ptp.c
@@ -161520,7 +161195,7 @@ diff --git a/drivers/net/phy/mxl-86110.c b/drivers/net/phy/mxl-86110.c
 new file mode 100644
 --- /dev/null
 +++ b/drivers/net/phy/mxl-86110.c
-@@ -0,0 +1,929 @@
+@@ -0,0 +1,995 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * PHY driver for Maxlinear MXL86110
@@ -161530,6 +161205,7 @@ new file mode 100644
 + */
 +
 +#include <linux/bitfield.h>
++#include <linux/brcmphy.h> // For compatible LED definitions
 +#include <linux/etherdevice.h>
 +#include <linux/kernel.h>
 +#include <linux/module.h>
@@ -162175,6 +161851,67 @@ new file mode 100644
 +}
 +
 +/**
++ * mxl86110_emulate_brcm_leds - Support LED configuration from Device Tree, in a
++ * a manner similar to the Broadcom Ethernet PHYs.
++ * @phydev: Pointer to the PHY device structure
++ *
++ * If the PHY DT node contains an led-modes property, it is interpreted as 2
++ * integers - one for each LED - where each value is one of the following:
++ *   0=Link/activity
++ *   1=Speed
++ *   3=FDX
++ *   4=Off
++ *   5=On
++ *   8=Link
++ *   9=Activity
++ * Other values are undefined.
++ */
++static int mxl86110_emulate_brcm_leds(struct phy_device *phydev)
++{
++	int i, ret = 0;
++	static const u16 brcm_to_mxl[16] = {
++		[BCM_LED_MULTICOLOR_LINK_ACT]	= 0x670,
++		[BCM_LED_MULTICOLOR_SPEED]	= 0x62,
++		[BCM_LED_MULTICOLOR_FDX]	= 0x1000,
++		[BCM_LED_MULTICOLOR_OFF]	= 0x8000,
++		[BCM_LED_MULTICOLOR_ON]		= 0xc000,
++		[BCM_LED_MULTICOLOR_LINK]	= 0x70,
++		[BCM_LED_MULTICOLOR_ACT]	= 0x2600,
++	};
++	u32 led_modes[] = { BCM_LED_MULTICOLOR_LINK_ACT, BCM_LED_MULTICOLOR_LINK };
++	struct device_node *np = phydev->mdio.dev.of_node;
++
++	if (!of_property_read_u32_array(np, "led-modes", led_modes, 2)) {
++		int led_swap = of_property_read_bool(np, "led-swap") ? 1 : 0;
++
++		for (i = 0; i < 2; i++) {
++			u16 led_mode = brcm_to_mxl[led_modes[i] & 0xf];
++			int led_num = 1 + (i ^ led_swap);
++
++			if (led_mode & 0x8000) {
++				// This is a static on/off
++				u16 set = MXL86110_COM_EXT_LED_GEN_CFG_LFE(led_num);
++
++				if (led_mode & 0x4000)
++					set |= MXL86110_COM_EXT_LED_GEN_CFG_LFME(led_num);
++				ret = __mxl86110_modify_extended_reg(phydev,
++					MXL86110_COM_EXT_LED_GEN_CFG,
++					MXL86110_COM_EXT_LED_GEN_CFG_LFM(led_num),
++					set);
++			} else {
++				ret = __mxl86110_write_extended_reg(phydev,
++						MXL86110_LED0_CFG_REG + led_num,
++						led_mode);
++			}
++			if (ret < 0)
++				break;
++		}
++	}
++
++	return ret;
++}
++
++/**
 + * mxl86110_config_rgmii_delay() - configure RGMII delays
 + * @phydev: pointer to the phy_device
 + *
@@ -162251,6 +161988,10 @@ new file mode 100644
 +		goto out;
 +
 +	ret = mxl86110_enable_led_activity_blink(phydev);
++	if (ret < 0)
++		goto out;
++
++	ret = mxl86110_emulate_brcm_leds(phydev);
 +	if (ret < 0)
 +		goto out;
 +
@@ -162530,7 +162271,7 @@ diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
 diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
 --- a/drivers/net/phy/phy_device.c
 +++ b/drivers/net/phy/phy_device.c
-@@ -3622,12 +3622,12 @@ static int phy_probe(struct device *dev)
+@@ -3638,12 +3638,12 @@ static int phy_probe(struct device *dev)
  	/* There is no "enabled" flag. If PHY is advertising, assume it is
  	 * kind of enabled.
  	 */
@@ -163409,7 +163150,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c b/drivers
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -1351,7 +1351,7 @@ int brcmf_alloc(struct device *dev, struct brcmf_mp_device *settings)
+@@ -1353,7 +1353,7 @@ int brcmf_alloc(struct device *dev, struct brcmf_mp_device *settings)
  	return 0;
  }
  
@@ -163418,7 +163159,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/n
  {
  	struct brcmf_bus *bus_if = dev_get_drvdata(dev);
  	struct brcmf_pub *drvr = bus_if->drvr;
-@@ -1392,10 +1392,13 @@ int brcmf_attach(struct device *dev)
+@@ -1394,10 +1394,13 @@ int brcmf_attach(struct device *dev)
  	brcmf_fweh_register(drvr, BRCMF_E_PSM_WATCHDOG,
  			    brcmf_psm_watchdog_notify);
  
@@ -163711,28 +163452,6 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h b/dri
  /* Used to get specific STA parameters */
  struct brcmf_scb_val_le {
  	__le32 val;
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-@@ -1281,6 +1281,10 @@ static s32 brcmf_p2p_abort_action_frame(struct brcmf_cfg80211_info *cfg)
- 	brcmf_dbg(TRACE, "Enter\n");
- 
- 	vif = p2p->bss_idx[P2PAPI_BSSCFG_DEVICE].vif;
-+
-+	if (!vif)
-+		vif = p2p->bss_idx[P2PAPI_BSSCFG_PRIMARY].vif;
-+
- 	err = brcmf_fil_bsscfg_data_set(vif->ifp, "actframe_abort", &int_val,
- 					sizeof(s32));
- 	if (err)
-@@ -1817,6 +1821,7 @@ bool brcmf_p2p_send_action_frame(struct brcmf_if *ifp,
- 	/* validate channel and p2p ies */
- 	if (config_af_params.search_channel &&
- 	    IS_P2P_SOCIAL_CHANNEL(le32_to_cpu(af_params->channel)) &&
-+	    p2p->bss_idx[P2PAPI_BSSCFG_DEVICE].vif &&
- 	    p2p->bss_idx[P2PAPI_BSSCFG_DEVICE].vif->saved_ie.probe_req_ie_len) {
- 		afx_hdl = &p2p->afx_hdl;
- 		afx_hdl->peer_listen_chan = le32_to_cpu(af_params->channel);
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
@@ -164766,18 +164485,6 @@ new file mode 100644
 +	return ret;
 +}
 +late_initcall(of_cfs_init);
-diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
---- a/drivers/of/overlay.c
-+++ b/drivers/of/overlay.c
-@@ -241,6 +241,8 @@ static struct property *dup_and_fixup_symbol_prop(
- 	if (!target_path)
- 		return NULL;
- 	target_path_len = strlen(target_path);
-+	if (!strcmp(target_path, "/"))
-+		target_path_len = 0;
- 
- 	new_prop = kzalloc(sizeof(*new_prop), GFP_KERNEL);
- 	if (!new_prop)
 diff --git a/drivers/pci/controller/pcie-brcmstb.c b/drivers/pci/controller/pcie-brcmstb.c
 --- a/drivers/pci/controller/pcie-brcmstb.c
 +++ b/drivers/pci/controller/pcie-brcmstb.c
@@ -165788,7 +165495,7 @@ diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -6269,6 +6269,22 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b0, aspm_l1_acceptable_latency
+@@ -6274,6 +6274,22 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b0, aspm_l1_acceptable_latency
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b1, aspm_l1_acceptable_latency);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c0, aspm_l1_acceptable_latency);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c1, aspm_l1_acceptable_latency);
@@ -168195,7 +167902,7 @@ diff --git a/drivers/pinctrl/bcm/pinctrl-bcm2835.c b/drivers/pinctrl/bcm/pinctrl
  }
  
  static int bcm2835_gpio_irq_set_wake(struct irq_data *data, unsigned int on)
-@@ -1423,7 +1436,7 @@ static int bcm2835_pinctrl_probe(struct platform_device *pdev)
+@@ -1422,7 +1435,7 @@ static int bcm2835_pinctrl_probe(struct platform_device *pdev)
  	girq->default_type = IRQ_TYPE_NONE;
  	girq->handler = handle_level_irq;
  
@@ -170283,23 +169990,10 @@ new file mode 100644
 +MODULE_ALIAS("platform:" DRVNAME);
 +MODULE_DESCRIPTION("Raspberry Pi PoE+ HAT power supply driver");
 +MODULE_LICENSE("GPL");
-diff --git a/drivers/pps/clients/pps-gpio.c b/drivers/pps/clients/pps-gpio.c
---- a/drivers/pps/clients/pps-gpio.c
-+++ b/drivers/pps/clients/pps-gpio.c
-@@ -113,6 +113,9 @@ static int pps_gpio_setup(struct device *dev)
- 	data->assert_falling_edge =
- 		device_property_read_bool(dev, "assert-falling-edge");
- 
-+	data->capture_clear =
-+		device_property_read_bool(dev, "capture-clear");
-+
- 	data->echo_pin = devm_gpiod_get_optional(dev, "echo", GPIOD_OUT_LOW);
- 	if (IS_ERR(data->echo_pin))
- 		return dev_err_probe(dev, PTR_ERR(data->echo_pin),
 diff --git a/drivers/pps/pps.c b/drivers/pps/pps.c
 --- a/drivers/pps/pps.c
 +++ b/drivers/pps/pps.c
-@@ -254,12 +254,13 @@ static long pps_cdev_ioctl(struct file *file,
+@@ -260,12 +260,13 @@ static long pps_cdev_ioctl(struct file *file,
  static long pps_cdev_compat_ioctl(struct file *file,
  		unsigned int cmd, unsigned long arg)
  {
@@ -170315,7 +170009,7 @@ diff --git a/drivers/pps/pps.c b/drivers/pps/pps.c
  		struct pps_fdata_compat compat;
  		struct pps_fdata fdata;
  		int err;
-@@ -296,6 +297,7 @@ static long pps_cdev_compat_ioctl(struct file *file,
+@@ -302,6 +303,7 @@ static long pps_cdev_compat_ioctl(struct file *file,
  		return copy_to_user(uarg, &compat,
  				sizeof(struct pps_fdata_compat)) ? -EFAULT : 0;
  	}
@@ -172602,7 +172296,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  #include <linux/dma-mapping.h>
  #include <linux/dmaengine.h>
  #include <linux/irqreturn.h>
-@@ -303,6 +304,12 @@ static int dw_spi_dma_wait_tx_done(struct dw_spi *dws,
+@@ -304,6 +305,12 @@ static int dw_spi_dma_wait_tx_done(struct dw_spi *dws,
  		return -EIO;
  	}
  
@@ -172615,7 +172309,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  	return 0;
  }
  
-@@ -329,7 +336,6 @@ static int dw_spi_dma_config_tx(struct dw_spi *dws)
+@@ -330,7 +337,6 @@ static int dw_spi_dma_config_tx(struct dw_spi *dws)
  	txconf.direction = DMA_MEM_TO_DEV;
  	txconf.dst_addr = dws->dma_addr;
  	txconf.dst_maxburst = dws->txburst;
@@ -172623,7 +172317,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  	txconf.dst_addr_width = dw_spi_dma_convert_width(dws->n_bytes);
  	txconf.device_fc = false;
  
-@@ -430,7 +436,6 @@ static int dw_spi_dma_config_rx(struct dw_spi *dws)
+@@ -431,7 +437,6 @@ static int dw_spi_dma_config_rx(struct dw_spi *dws)
  	rxconf.direction = DMA_DEV_TO_MEM;
  	rxconf.src_addr = dws->dma_addr;
  	rxconf.src_maxburst = dws->rxburst;
@@ -172631,7 +172325,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  	rxconf.src_addr_width = dw_spi_dma_convert_width(dws->n_bytes);
  	rxconf.device_fc = false;
  
-@@ -470,13 +475,12 @@ static int dw_spi_dma_setup(struct dw_spi *dws, struct spi_transfer *xfer)
+@@ -471,13 +476,12 @@ static int dw_spi_dma_setup(struct dw_spi *dws, struct spi_transfer *xfer)
  	u16 imr, dma_ctrl;
  	int ret;
  
@@ -172650,7 +172344,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  
  	if (xfer->rx_buf) {
  		ret = dw_spi_dma_config_rx(dws);
-@@ -485,13 +489,17 @@ static int dw_spi_dma_setup(struct dw_spi *dws, struct spi_transfer *xfer)
+@@ -486,13 +490,17 @@ static int dw_spi_dma_setup(struct dw_spi *dws, struct spi_transfer *xfer)
  	}
  
  	/* Set the DMA handshaking interface */
@@ -172670,7 +172364,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  	if (xfer->rx_buf)
  		imr |= DW_SPI_INT_RXUI | DW_SPI_INT_RXOI;
  	dw_spi_umask_intr(dws, imr);
-@@ -508,15 +516,16 @@ static int dw_spi_dma_transfer_all(struct dw_spi *dws,
+@@ -509,15 +517,16 @@ static int dw_spi_dma_transfer_all(struct dw_spi *dws,
  {
  	int ret;
  
@@ -172693,7 +172387,7 @@ diff --git a/drivers/spi/spi-dw-dma.c b/drivers/spi/spi-dw-dma.c
  		if (ret)
  			goto err_clear_dmac;
  
-@@ -524,7 +533,15 @@ static int dw_spi_dma_transfer_all(struct dw_spi *dws,
+@@ -525,7 +534,15 @@ static int dw_spi_dma_transfer_all(struct dw_spi *dws,
  		dma_async_issue_pending(dws->rxchan);
  	}
  
@@ -174182,7 +173876,7 @@ new file mode 100644
 diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
 --- a/drivers/spi/spi.c
 +++ b/drivers/spi/spi.c
-@@ -3883,6 +3883,7 @@ static int spi_set_cs_timing(struct spi_device *spi)
+@@ -3892,6 +3892,7 @@ static int spi_set_cs_timing(struct spi_device *spi)
  
  static int __spi_setup(struct spi_device *spi, bool initial_setup)
  {
@@ -174190,7 +173884,7 @@ diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
  	unsigned	bad_bits, ugly_bits;
  	int		status;
  
-@@ -3909,6 +3910,14 @@ static int __spi_setup(struct spi_device *spi, bool initial_setup)
+@@ -3918,6 +3919,14 @@ static int __spi_setup(struct spi_device *spi, bool initial_setup)
  			"setup: MOSI configured to idle low and high at the same time.\n");
  		return -EINVAL;
  	}
@@ -174402,7 +174096,7 @@ diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-co
  
  #include <video/mipi_display.h>
  
-@@ -1132,6 +1134,7 @@ static struct fbtft_platform_data *fbtft_properties_read(struct device *dev)
+@@ -1133,6 +1135,7 @@ static struct fbtft_platform_data *fbtft_properties_read(struct device *dev)
   * @display: Display properties
   * @sdev: SPI device
   * @pdev: Platform device
@@ -174410,7 +174104,7 @@ diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-co
   *
   * Allocates, initializes and registers a framebuffer
   *
-@@ -1141,12 +1144,15 @@ static struct fbtft_platform_data *fbtft_properties_read(struct device *dev)
+@@ -1142,12 +1145,15 @@ static struct fbtft_platform_data *fbtft_properties_read(struct device *dev)
   */
  int fbtft_probe_common(struct fbtft_display *display,
  		       struct spi_device *sdev,
@@ -174427,7 +174121,7 @@ diff --git a/drivers/staging/fbtft/fbtft-core.c b/drivers/staging/fbtft/fbtft-co
  	int ret;
  
  	if (sdev)
-@@ -1159,6 +1165,14 @@ int fbtft_probe_common(struct fbtft_display *display,
+@@ -1160,6 +1166,14 @@ int fbtft_probe_common(struct fbtft_display *display,
  		pdata = fbtft_properties_read(dev);
  		if (IS_ERR(pdata))
  			return PTR_ERR(pdata);
@@ -185919,7 +185613,7 @@ diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_wise.c
   *       equals lower limit, deactivate the thermal instance
   */
  static unsigned long get_target_state(struct thermal_instance *instance,
-@@ -83,23 +83,36 @@ static void thermal_zone_trip_update(struct thermal_zone_device *tz,
+@@ -81,23 +81,36 @@ static void thermal_zone_trip_update(struct thermal_zone_device *tz,
  				     int trip_threshold)
  {
  	const struct thermal_trip *trip = &td->trip;
@@ -186159,7 +185853,7 @@ diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
  		if (!kfifo_peek(&tport->xmit_fifo, &c))
  			break;
  
-@@ -2782,6 +2808,11 @@ static int pl011_probe(struct amba_device *dev, const struct amba_id *id)
+@@ -2792,6 +2818,11 @@ static int pl011_probe(struct amba_device *dev, const struct amba_id *id)
  	if (IS_ERR(uap->clk))
  		return PTR_ERR(uap->clk);
  
@@ -186171,7 +185865,7 @@ diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
  	uap->reg_offset = vendor->reg_offset;
  	uap->vendor = vendor;
  	uap->fifosize = vendor->get_fifosize(dev);
-@@ -2954,6 +2985,87 @@ static struct platform_driver arm_sbsa_uart_platform_driver = {
+@@ -2964,6 +2995,87 @@ static struct platform_driver arm_sbsa_uart_platform_driver = {
  	},
  };
  
@@ -186259,7 +185953,7 @@ diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
  static const struct amba_id pl011_ids[] = {
  	{
  		.id	= 0x00041011,
-@@ -2987,12 +3099,15 @@ static int __init pl011_init(void)
+@@ -2997,12 +3109,15 @@ static int __init pl011_init(void)
  
  	if (platform_driver_register(&arm_sbsa_uart_platform_driver))
  		pr_warn("could not register SBSA UART platform driver\n");
@@ -186845,7 +186539,7 @@ new file mode 100644
 diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
 --- a/drivers/tty/serial/sc16is7xx.c
 +++ b/drivers/tty/serial/sc16is7xx.c
-@@ -812,6 +812,8 @@ static bool sc16is7xx_port_irq(struct sc16is7xx_port *s, int portno)
+@@ -839,6 +839,8 @@ static bool sc16is7xx_port_irq(struct sc16is7xx_port *s, int portno)
  
  		if (rxlen)
  			sc16is7xx_handle_rx(port, rxlen, iir);
@@ -186854,7 +186548,7 @@ diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
  		break;
  		/* CTSRTS interrupt comes only when CTS goes inactive */
  	case SC16IS7XX_IIR_CTSRTS_SRC:
-@@ -1185,6 +1187,9 @@ static int sc16is7xx_startup(struct uart_port *port)
+@@ -1216,6 +1218,9 @@ static int sc16is7xx_startup(struct uart_port *port)
  	      SC16IS7XX_IER_MSI_BIT;
  	sc16is7xx_port_write(port, SC16IS7XX_IER_REG, val);
  
@@ -186864,7 +186558,7 @@ diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
  	/* Enable modem status polling */
  	uart_port_lock_irqsave(port, &flags);
  	sc16is7xx_enable_ms(port);
-@@ -1464,7 +1469,7 @@ static int sc16is7xx_setup_mctrl_ports(struct sc16is7xx_port *s,
+@@ -1495,7 +1500,7 @@ static int sc16is7xx_setup_mctrl_ports(struct sc16is7xx_port *s,
  }
  
  static const struct serial_rs485 sc16is7xx_rs485_supported = {
@@ -186898,7 +186592,7 @@ diff --git a/drivers/usb/core/generic.c b/drivers/usb/core/generic.c
 diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
 --- a/drivers/usb/core/hcd.c
 +++ b/drivers/usb/core/hcd.c
-@@ -1949,6 +1949,16 @@ int usb_hcd_alloc_bandwidth(struct usb_device *udev,
+@@ -1951,6 +1951,16 @@ int usb_hcd_alloc_bandwidth(struct usb_device *udev,
  	return ret;
  }
  
@@ -186918,7 +186612,7 @@ diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -5791,7 +5791,7 @@ static void port_event(struct usb_hub *hub, int port1)
+@@ -5796,7 +5796,7 @@ static void port_event(struct usb_hub *hub, int port1)
  		port_dev->over_current_count++;
  		port_over_current_notify(port_dev);
  
@@ -186952,7 +186646,7 @@ diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
  /**
   * usb_disable_endpoint -- Disable an endpoint by address
   * @dev: the device whose endpoint is being disabled
-@@ -2238,6 +2253,85 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+@@ -2244,6 +2259,85 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
  	if (cp->string == NULL &&
  			!(dev->quirks & USB_QUIRK_CONFIG_INTF_STRINGS))
  		cp->string = usb_cache_string(dev, cp->desc.iConfiguration);
@@ -187476,7 +187170,7 @@ diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
-@@ -198,6 +198,9 @@
+@@ -199,6 +199,9 @@
  #define DWC3_GSBUSCFG0_REQINFO(n)	(((n) & 0xffff) << 16)
  #define DWC3_GSBUSCFG0_REQINFO_UNSPECIFIED	0xffffffff
  
@@ -187486,7 +187180,7 @@ diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
  /* Global Debug LSP MUX Select */
  #define DWC3_GDBGLSPMUX_ENDBC		BIT(15)	/* Host only */
  #define DWC3_GDBGLSPMUX_HOSTSELECT(n)	((n) & 0x3fff)
-@@ -279,8 +282,11 @@
+@@ -280,8 +283,11 @@
  #define DWC3_GUCTL1_TX_IPGAP_LINECHECK_DIS	BIT(28)
  #define DWC3_GUCTL1_DEV_FORCE_20_CLK_FOR_30_CLK	BIT(26)
  #define DWC3_GUCTL1_DEV_L1_EXIT_BY_HW		BIT(24)
@@ -187498,7 +187192,7 @@ diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
  #define DWC3_GUCTL1_RESUME_OPMODE_HS_HOST	BIT(10)
  
  /* Global Status Register */
-@@ -1089,6 +1095,7 @@ struct dwc3_scratchpad_array {
+@@ -1102,6 +1108,7 @@ struct dwc3_scratchpad_array {
   * @tx_max_burst_prd: max periodic ESS transmit burst size
   * @tx_fifo_resize_max_num: max number of fifos allocated during txfifo resize
   * @clear_stall_protocol: endpoint number that requires a delayed status phase
@@ -187506,7 +187200,7 @@ diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
   * @hsphy_interface: "utmi" or "ulpi"
   * @connected: true when we're connected to a host, false otherwise
   * @softconnect: true when gadget connect is called, false when disconnect runs
-@@ -1140,10 +1147,14 @@ struct dwc3_scratchpad_array {
+@@ -1153,10 +1160,14 @@ struct dwc3_scratchpad_array {
   *			generation after resume from suspend.
   * @ulpi_ext_vbus_drv: Set to confiure the upli chip to drives CPEN pin
   *			VBUS with an external supply.
@@ -187525,7 +187219,7 @@ diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
   * @gfladj_refclk_lpm_sel: set if we need to enable SOF/ITP counter
   *                          running based on ref_clk
   * @tx_de_emphasis_quirk: set if we enable Tx de-emphasis quirk
-@@ -1342,6 +1353,7 @@ struct dwc3 {
+@@ -1362,6 +1373,7 @@ struct dwc3 {
  	u8			tx_max_burst_prd;
  	u8			tx_fifo_resize_max_num;
  	u8			clear_stall_protocol;
@@ -187533,7 +187227,7 @@ diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
  
  	const char		*hsphy_interface;
  
-@@ -1383,8 +1395,11 @@ struct dwc3 {
+@@ -1403,8 +1415,11 @@ struct dwc3 {
  	unsigned		dis_tx_ipgap_linecheck_quirk:1;
  	unsigned		resume_hs_terminations:1;
  	unsigned		ulpi_ext_vbus_drv:1;
@@ -247308,7 +247002,7 @@ diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
  /* Device for a quirk */
  #define PCI_VENDOR_ID_FRESCO_LOGIC		0x1b73
  #define PCI_DEVICE_ID_FRESCO_LOGIC_PDK		0x1000
-@@ -254,6 +256,16 @@ static int xhci_pci_reinit(struct xhci_hcd *xhci, struct pci_dev *pdev)
+@@ -252,6 +254,16 @@ static int xhci_pci_reinit(struct xhci_hcd *xhci, struct pci_dev *pdev)
  	return 0;
  }
  
@@ -247325,10 +247019,12 @@ diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
  static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
  {
  	struct pci_dev                  *pdev = to_pci_dev(dev);
-@@ -455,6 +467,11 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+@@ -452,7 +464,12 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+ 	if (pdev->vendor == PCI_VENDOR_ID_VIA && pdev->device == PCI_DEVICE_ID_VIA_VL805) {
  		xhci->quirks |= XHCI_LPM_SUPPORT;
  		xhci->quirks |= XHCI_TRB_OVERFETCH;
- 		xhci->dma_mask_bits = 36;
+-		xhci->dma_mask_bits = 36;
++		xhci->dma_mask_bits = 40;
 +		xhci->quirks |= XHCI_EP_CTX_BROKEN_DCS;
 +		xhci->quirks |= XHCI_AVOID_DQ_ON_LINK;
 +		xhci->quirks |= XHCI_VLI_SS_BULK_OUT_BUG;
@@ -247429,7 +247125,7 @@ diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
  	}
  
  	/* This function gets called from contexts where it cannot sleep */
-@@ -3636,6 +3680,48 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
+@@ -3651,6 +3695,48 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
  	return 1;
  }
  
@@ -247478,7 +247174,7 @@ diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
  /* This is very similar to what ehci-q.c qtd_fill() does */
  int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
  		struct urb *urb, int slot_id, unsigned int ep_index)
-@@ -3790,6 +3876,8 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
+@@ -3805,6 +3891,8 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
  	}
  
  	check_trb_math(urb, enqd_len);
@@ -247487,7 +247183,7 @@ diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
  	giveback_first_trb(xhci, slot_id, ep_index, urb->stream_id,
  			start_cycle, start_trb);
  	return 0;
-@@ -3938,6 +4026,8 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
+@@ -3953,6 +4041,8 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
  			/* Event on completion */
  			field | TRB_IOC | TRB_TYPE(TRB_STATUS) | ep_ring->cycle_state);
  
@@ -247510,7 +247206,7 @@ diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
  static bool td_on_ring(struct xhci_td *td, struct xhci_ring *ring)
  {
  	struct xhci_segment *seg;
-@@ -1514,6 +1518,114 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
+@@ -1517,6 +1521,114 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
  	return ret;
  }
  
@@ -247625,7 +247321,7 @@ diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
  /*
   * non-error returns are a promise to giveback() the urb later
   * we drop ownership so next owner (or urb unlink) can get it
-@@ -4697,7 +4809,7 @@ static u16 xhci_calculate_u1_timeout(struct xhci_hcd *xhci,
+@@ -4699,7 +4811,7 @@ static u16 xhci_calculate_u1_timeout(struct xhci_hcd *xhci,
  		}
  	}
  
@@ -247634,7 +247330,7 @@ diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
  		timeout_ns = xhci_calculate_intel_u1_timeout(udev, desc);
  	else
  		timeout_ns = udev->u1_params.sel;
-@@ -4761,7 +4873,7 @@ static u16 xhci_calculate_u2_timeout(struct xhci_hcd *xhci,
+@@ -4763,7 +4875,7 @@ static u16 xhci_calculate_u2_timeout(struct xhci_hcd *xhci,
  		}
  	}
  
@@ -247643,7 +247339,7 @@ diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
  		timeout_ns = xhci_calculate_intel_u2_timeout(udev, desc);
  	else
  		timeout_ns = udev->u2_params.sel;
-@@ -5400,6 +5512,7 @@ static const struct hc_driver xhci_hc_driver = {
+@@ -5409,6 +5521,7 @@ static const struct hc_driver xhci_hc_driver = {
  	.endpoint_reset =	xhci_endpoint_reset,
  	.check_bandwidth =	xhci_check_bandwidth,
  	.reset_bandwidth =	xhci_reset_bandwidth,
@@ -247654,7 +247350,7 @@ diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
-@@ -468,6 +468,8 @@ struct xhci_ep_ctx {
+@@ -464,6 +464,8 @@ struct xhci_ep_ctx {
  #define CTX_TO_EP_MAXPSTREAMS(p)	(((p) & EP_MAXPSTREAMS_MASK) >> 10)
  /* Endpoint is set up with a Linear Stream Array (vs. Secondary Stream Array) */
  #define	EP_HAS_LSA		(1 << 15)
@@ -247663,7 +247359,7 @@ diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
  /* hosts with LEC=1 use bits 31:24 as ESIT high bits. */
  #define CTX_TO_MAX_ESIT_PAYLOAD_HI(p)	(((p) >> 24) & 0xff)
  
-@@ -1398,7 +1400,7 @@ struct urb_priv {
+@@ -1394,7 +1396,7 @@ struct urb_priv {
  };
  
  /* Number of Event Ring segments to allocate, when amount is not specified. (spec allows 32k) */
@@ -247672,7 +247368,7 @@ diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
  /* Poll every 60 seconds */
  #define	POLL_TIMEOUT	60
  /* Stop endpoint command timeout (secs) for URB cancellation watchdog timer */
-@@ -1632,6 +1634,11 @@ struct xhci_hcd {
+@@ -1629,6 +1631,11 @@ struct xhci_hcd {
  #define XHCI_ETRON_HOST	BIT_ULL(49)
  #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
  
@@ -249349,7 +249045,7 @@ diff --git a/drivers/video/fbdev/core/fb_chrdev.c b/drivers/video/fbdev/core/fb_
  	void __user *argp = (void __user *)arg;
  	long ret = 0;
  
-@@ -148,6 +173,15 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
+@@ -144,6 +169,15 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
  		unlock_fb_info(info);
  		console_unlock();
  		break;
@@ -249365,7 +249061,7 @@ diff --git a/drivers/video/fbdev/core/fb_chrdev.c b/drivers/video/fbdev/core/fb_
  	default:
  		lock_fb_info(info);
  		fb = info->fbops;
-@@ -287,6 +321,7 @@ static long fb_compat_ioctl(struct file *file, unsigned int cmd,
+@@ -283,6 +317,7 @@ static long fb_compat_ioctl(struct file *file, unsigned int cmd,
  	case FBIOPAN_DISPLAY:
  	case FBIOGET_CON2FBMAP:
  	case FBIOPUT_CON2FBMAP:
@@ -249803,7 +249499,7 @@ diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
  #define for_each_registered_fb(i)		\
  	for (i = 0; i < FB_MAX; i++)		\
  		if (!registered_fb[i]) {} else
-@@ -399,9 +400,12 @@ static int do_register_framebuffer(struct fb_info *fb_info)
+@@ -412,9 +413,12 @@ static int do_register_framebuffer(struct fb_info *fb_info)
  	if (num_registered_fb == FB_MAX)
  		return -ENXIO;
  
@@ -249819,7 +249515,7 @@ diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
  
  	if (i >= FB_MAX)
  		return -ENXIO;
-@@ -507,6 +511,12 @@ static void do_unregister_framebuffer(struct fb_info *fb_info)
+@@ -520,6 +524,12 @@ static void do_unregister_framebuffer(struct fb_info *fb_info)
  	put_fb_info(fb_info);
  }
  
@@ -253932,7 +253628,7 @@ diff --git a/include/linux/fb.h b/include/linux/fb.h
  };
  
  /* This will go away
-@@ -602,6 +603,7 @@ extern ssize_t fb_sys_write(struct fb_info *info, const char __user *buf,
+@@ -604,6 +605,7 @@ extern ssize_t fb_sys_write(struct fb_info *info, const char __user *buf,
  	.fb_imageblit	= sys_imageblit
  
  /* fbmem.c */
@@ -253943,7 +253639,7 @@ diff --git a/include/linux/fb.h b/include/linux/fb.h
 diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
 --- a/include/linux/gpio/driver.h
 +++ b/include/linux/gpio/driver.h
-@@ -713,6 +713,7 @@ int bgpio_init(struct gpio_chip *gc, struct device *dev,
+@@ -723,6 +723,7 @@ int bgpio_init(struct gpio_chip *gc, struct device *dev,
  #define BGPIOF_READ_OUTPUT_REG_SET	BIT(4) /* reg_set stores output value */
  #define BGPIOF_NO_OUTPUT		BIT(5) /* only input */
  #define BGPIOF_NO_SET_ON_INPUT		BIT(6)
@@ -255919,7 +255615,7 @@ new file mode 100644
 diff --git a/include/linux/usb.h b/include/linux/usb.h
 --- a/include/linux/usb.h
 +++ b/include/linux/usb.h
-@@ -1880,6 +1880,8 @@ extern int usb_clear_halt(struct usb_device *dev, int pipe);
+@@ -1881,6 +1881,8 @@ extern int usb_clear_halt(struct usb_device *dev, int pipe);
  extern int usb_reset_configuration(struct usb_device *dev);
  extern int usb_set_interface(struct usb_device *dev, int ifnum, int alternate);
  extern void usb_reset_endpoint(struct usb_device *dev, unsigned int epaddr);
@@ -257186,7 +256882,7 @@ new file mode 100644
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -6935,6 +6935,39 @@ static int __init cgroup_disable(char *str)
+@@ -6967,6 +6967,39 @@ static int __init cgroup_disable(char *str)
  }
  __setup("cgroup_disable=", cgroup_disable);
  
@@ -257654,7 +257350,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  #ifdef CONFIG_HUGETLB_PAGE_SIZE_VARIABLE
  unsigned int pageblock_order __read_mostly;
  #endif
-@@ -2293,12 +2314,13 @@ __rmqueue(struct zone *zone, unsigned int order, int migratetype,
+@@ -2298,12 +2319,13 @@ __rmqueue(struct zone *zone, unsigned int order, int migratetype,
  	if (IS_ENABLED(CONFIG_CMA)) {
  		/*
  		 * Balance movable allocations between regular and CMA areas by
@@ -257674,7 +257370,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 diff --git a/mm/vmscan.c b/mm/vmscan.c
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -4136,7 +4136,7 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
+@@ -4134,7 +4134,7 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
  		if (!folio)
  			continue;
  
@@ -257686,7 +257382,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -5057,6 +5057,8 @@ static const struct {
+@@ -5116,6 +5116,8 @@ static const struct {
   */
  static int hci_dev_setup_sync(struct hci_dev *hdev)
  {
@@ -257695,7 +257391,7 @@ diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
  	int ret = 0;
  	bool invalid_bdaddr;
  	size_t i;
-@@ -5085,7 +5087,8 @@ static int hci_dev_setup_sync(struct hci_dev *hdev)
+@@ -5144,7 +5146,8 @@ static int hci_dev_setup_sync(struct hci_dev *hdev)
  			 test_bit(HCI_QUIRK_USE_BDADDR_PROPERTY, &hdev->quirks);
  	if (!ret) {
  		if (test_bit(HCI_QUIRK_USE_BDADDR_PROPERTY, &hdev->quirks) &&
@@ -285964,7 +285660,7 @@ diff --git a/sound/usb/card.c b/sound/usb/card.c
 diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
 --- a/sound/usb/quirks.c
 +++ b/sound/usb/quirks.c
-@@ -2401,6 +2401,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+@@ -2403,6 +2403,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
  		   QUIRK_FLAG_ALIGN_TRANSFER),
  	DEVICE_FLG(0x534d, 0x2109, /* MacroSilicon MS2109 */
  		   QUIRK_FLAG_ALIGN_TRANSFER),
