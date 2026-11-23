@@ -112,14 +112,14 @@ Export the currently un-exported symbols it depends on.
   * zap_vma_ptes - remove ptes mapping the vma
 --- a/mm/mmap_lock.c
 +++ b/mm/mmap_lock.c
-@@ -267,6 +267,7 @@
- 
- 	return vma;
+@@ -297,6 +297,7 @@
+ 	count_vm_vma_lock_event(VMA_LOCK_ABORT);
+ 	return NULL;
  }
 +EXPORT_SYMBOL_GPL(lock_vma_under_rcu);
- #endif /* CONFIG_PER_VMA_LOCK */
  
- #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
+ static struct vm_area_struct *lock_next_vma_under_mmap_lock(struct mm_struct *mm,
+ 							    struct vma_iterator *vmi,
 --- a/security/security.c
 +++ b/security/security.c
 @@ -996,6 +996,7 @@ int security_binder_set_context_mgr(cons
