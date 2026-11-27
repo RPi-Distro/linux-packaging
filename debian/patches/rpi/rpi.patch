@@ -3333,7 +3333,7 @@ new file mode 100644
 diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
 --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
 +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -147,6 +147,8 @@ patternProperties:
+@@ -149,6 +149,8 @@ patternProperties:
      description: arcx Inc. / Archronix Inc.
    "^aries,.*":
      description: Aries Embedded GmbH
@@ -3342,7 +3342,7 @@ diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentat
    "^arm,.*":
      description: ARM Ltd.
    "^armadeus,.*":
-@@ -216,6 +218,8 @@ patternProperties:
+@@ -218,6 +220,8 @@ patternProperties:
      description: Shenzhen BigTree Tech Co., LTD
    "^bitmain,.*":
      description: Bitmain Technologies
@@ -3351,7 +3351,7 @@ diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentat
    "^blutek,.*":
      description: BluTek Power
    "^boe,.*":
-@@ -557,6 +561,8 @@ patternProperties:
+@@ -565,6 +569,8 @@ patternProperties:
      description: General Electric Company
    "^geekbuying,.*":
      description: GeekBuying
@@ -3798,7 +3798,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  BROADCOM BCM47XX MIPS ARCHITECTURE
  M:	Hauke Mehrtens <hauke@hauke-m.de>
  M:	Rafał Miłecki <zajec5@gmail.com>
-@@ -14061,6 +14093,7 @@ MAXLINEAR ETHERNET PHY DRIVER
+@@ -14062,6 +14094,7 @@ MAXLINEAR ETHERNET PHY DRIVER
  M:	Xu Liang <lxu@maxlinear.com>
  L:	netdev@vger.kernel.org
  S:	Supported
@@ -3806,7 +3806,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  F:	drivers/net/phy/mxl-gpy.c
  
  MCAN MMIO DEVICE DRIVER
-@@ -19325,6 +19358,22 @@ L:	linux-edac@vger.kernel.org
+@@ -19326,6 +19359,22 @@ L:	linux-edac@vger.kernel.org
  S:	Maintained
  F:	drivers/ras/amd/fmpm.c
  
@@ -3829,7 +3829,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  RASPBERRY PI PISP BACK END
  M:	Jacopo Mondi <jacopo.mondi@ideasonboard.com>
  L:	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
-@@ -20032,6 +20081,13 @@ S:	Supported
+@@ -20033,6 +20082,13 @@ S:	Supported
  F:	drivers/iio/light/rohm-bu27008.c
  F:	drivers/iio/light/rohm-bu27034.c
  
@@ -3843,7 +3843,7 @@ diff --git a/MAINTAINERS b/MAINTAINERS
  ROHM MULTIFUNCTION BD9571MWV-M PMIC DEVICE DRIVERS
  M:	Marek Vasut <marek.vasut+renesas@gmail.com>
  L:	linux-kernel@vger.kernel.org
-@@ -21552,6 +21608,39 @@ T:	git git://linuxtv.org/media.git
+@@ -21553,6 +21609,39 @@ T:	git git://linuxtv.org/media.git
  F:	Documentation/devicetree/bindings/media/i2c/sony,imx415.yaml
  F:	drivers/media/i2c/imx415.c
  
@@ -73201,6 +73201,39 @@ new file mode 100644
 +MODULE_AUTHOR("Naushir Patuck <naush@raspberrypi.com>");
 +MODULE_DESCRIPTION("RP1 clock driver");
 +MODULE_LICENSE("GPL");
+diff --git a/drivers/clocksource/bcm2835_timer.c b/drivers/clocksource/bcm2835_timer.c
+--- a/drivers/clocksource/bcm2835_timer.c
++++ b/drivers/clocksource/bcm2835_timer.c
+@@ -45,8 +45,18 @@ static int bcm2835_time_set_next_event(unsigned long event,
+ {
+ 	struct bcm2835_timer *timer = container_of(evt_dev,
+ 		struct bcm2835_timer, evt);
+-	writel_relaxed(readl_relaxed(system_clock) + event,
+-		timer->compare);
++	u32 target = readl_relaxed(system_clock) + event;
++
++	writel_relaxed(target, timer->compare);
++
++	/*
++	 * The compare is an equality match, so if the counter has already
++	 * reached the target the interrupt won't fire until the counter
++	 * wraps (~4295s at 1MHz). Report the miss so the core retries.
++	 */
++	if ((s32)(readl_relaxed(system_clock) - target) >= 0)
++		return -ETIME;
++
+ 	return 0;
+ }
+ 
+@@ -120,7 +130,7 @@ static int __init bcm2835_timer_init(struct device_node *node)
+ 		goto err_timer_free;
+ 	}
+ 
+-	clockevents_config_and_register(&timer->evt, freq, 0xf, 0xffffffff);
++	clockevents_config_and_register(&timer->evt, freq, 0xf, 0x7fffffff);
+ 
+ 	pr_info("bcm2835: system timer (irq = %d)\n", irq);
+ 
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
@@ -74894,8 +74927,8 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	ctlhi = CH_CTL_H_LLI_VALID;
  
  	if (chan->chip->dw->hdata->restrict_axi_burst_len) {
--		burst_len = chan->chip->dw->hdata->axi_rw_burst_len;
-+		burst_len = chan->chip->dw->hdata->axi_rw_burst_len[chan->id];
+-		burst_len = chan->chip->dw->hdata->axi_rw_burst_len - 1;
++		burst_len = chan->chip->dw->hdata->axi_rw_burst_len[chan->id] - 1;
  		ctlhi |= CH_CTL_H_ARLEN_EN | CH_CTL_H_AWLEN_EN |
  			 burst_len << CH_CTL_H_ARLEN_POS |
  			 burst_len << CH_CTL_H_AWLEN_POS;
@@ -74962,8 +74995,8 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  
  		reg = CH_CTL_H_LLI_VALID;
  		if (chan->chip->dw->hdata->restrict_axi_burst_len) {
--			u32 burst_len = chan->chip->dw->hdata->axi_rw_burst_len;
-+			u32 burst_len = chan->chip->dw->hdata->axi_rw_burst_len[chan->id];
+-			u32 burst_len = chan->chip->dw->hdata->axi_rw_burst_len - 1;
++			u32 burst_len = chan->chip->dw->hdata->axi_rw_burst_len[chan->id] - 1;
  
  			reg |= (CH_CTL_H_ARLEN_EN |
  				burst_len << CH_CTL_H_ARLEN_POS |
@@ -74976,16 +75009,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	/* Set end-of-link to the last link descriptor of list */
  	set_desc_last(&desc->hw_desc[num - 1]);
  	/* Managed transfer list */
-@@ -1054,7 +1169,7 @@ static void axi_chan_dump_lli(struct axi_dma_chan *chan,
- static void axi_chan_list_dump_lli(struct axi_dma_chan *chan,
- 				   struct axi_dma_desc *desc_head)
- {
--	int count = atomic_read(&chan->descs_allocated);
-+	int count = desc_head->nr_hw_descs;
- 	int i;
- 
- 	for (i = 0; i < count; i++)
-@@ -1097,11 +1212,11 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
+@@ -1094,11 +1209,11 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
  
  static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
  {
@@ -74998,7 +75022,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	u64 llp;
  	int i;
  
-@@ -1123,6 +1238,7 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
+@@ -1120,6 +1235,7 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
  	if (chan->cyclic) {
  		desc = vd_to_axi_desc(vd);
  		if (desc) {
@@ -75006,7 +75030,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  			llp = lo_hi_readq(chan->chan_regs + CH_LLP);
  			for (i = 0; i < count; i++) {
  				hw_desc = &desc->hw_desc[i];
-@@ -1143,6 +1259,9 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
+@@ -1140,6 +1256,9 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
  		/* Remove the completed descriptor from issued list before completing */
  		list_del(&vd->node);
  		vchan_cookie_complete(vd);
@@ -75016,7 +75040,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	}
  
  out:
-@@ -1360,19 +1479,85 @@ static int __maybe_unused axi_dma_runtime_resume(struct device *dev)
+@@ -1352,19 +1471,85 @@ static int __maybe_unused axi_dma_runtime_resume(struct device *dev)
  	return axi_dma_resume(chip);
  }
  
@@ -75106,7 +75130,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	return dchan;
  }
  
-@@ -1380,6 +1565,7 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+@@ -1372,6 +1557,7 @@ static int parse_device_properties(struct axi_dma_chip *chip)
  {
  	struct device *dev = chip->dev;
  	u32 tmp, carr[DMAC_MAX_CHANNELS];
@@ -75114,7 +75138,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	int ret;
  
  	ret = device_property_read_u32(dev, "dma-channels", &tmp);
-@@ -1400,6 +1586,10 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+@@ -1392,6 +1578,10 @@ static int parse_device_properties(struct axi_dma_chip *chip)
  
  	chip->dw->hdata->nr_masters = tmp;
  
@@ -75125,7 +75149,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	ret = device_property_read_u32(dev, "snps,data-width", &tmp);
  	if (ret)
  		return ret;
-@@ -1432,17 +1622,32 @@ static int parse_device_properties(struct axi_dma_chip *chip)
+@@ -1424,17 +1614,32 @@ static int parse_device_properties(struct axi_dma_chip *chip)
  	}
  
  	/* axi-max-burst-len is optional property */
@@ -75166,7 +75190,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	return 0;
  }
  
-@@ -1470,6 +1675,7 @@ static int dw_probe(struct platform_device *pdev)
+@@ -1462,6 +1667,7 @@ static int dw_probe(struct platform_device *pdev)
  	struct dw_axi_dma *dw;
  	struct dw_axi_dma_hcfg *hdata;
  	struct reset_control *resets;
@@ -75174,7 +75198,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	unsigned int flags;
  	u32 i;
  	int ret;
-@@ -1553,7 +1759,7 @@ static int dw_probe(struct platform_device *pdev)
+@@ -1543,7 +1749,7 @@ static int dw_probe(struct platform_device *pdev)
  	dma_cap_set(DMA_CYCLIC, dw->dma.cap_mask);
  
  	/* DMA capabilities */
@@ -75183,7 +75207,7 @@ diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi
  	dw->dma.src_addr_widths = AXI_DMA_BUSWIDTHS;
  	dw->dma.dst_addr_widths = AXI_DMA_BUSWIDTHS;
  	dw->dma.directions = BIT(DMA_MEM_TO_MEM);
-@@ -1580,9 +1786,21 @@ static int dw_probe(struct platform_device *pdev)
+@@ -1570,9 +1776,21 @@ static int dw_probe(struct platform_device *pdev)
  	 * Synopsis DesignWare AxiDMA datasheet mentioned Maximum
  	 * supported blocks is 1024. Device register width is 4 bytes.
  	 * Therefore, set constraint to 1024 * 4.
@@ -77502,7 +77526,7 @@ diff --git a/drivers/gpio/gpio-mmio.c b/drivers/gpio/gpio-mmio.c
 diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
 --- a/drivers/gpio/gpio-pca953x.c
 +++ b/drivers/gpio/gpio-pca953x.c
-@@ -1372,6 +1372,7 @@ static const struct of_device_id pca953x_dt_ids[] = {
+@@ -1385,6 +1385,7 @@ static const struct of_device_id pca953x_dt_ids[] = {
  	{ .compatible = "ti,tca9535", .data = OF_953X(16, PCA_INT), },
  	{ .compatible = "ti,tca9538", .data = OF_953X( 8, PCA_INT), },
  	{ .compatible = "ti,tca9539", .data = OF_953X(16, PCA_INT), },
@@ -77740,7 +77764,7 @@ diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
  	if (ret < 0)
  		goto err_free_gdev;
  	gdev->id = ret;
-@@ -2843,8 +2892,8 @@ int gpiod_direction_output(struct gpio_desc *desc, int value)
+@@ -2851,8 +2900,8 @@ int gpiod_direction_output(struct gpio_desc *desc, int value)
  		value = !!value;
  
  	/* GPIOs used for enabled IRQs shall not be set as output */
@@ -77751,7 +77775,7 @@ diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
  		gpiod_err(desc,
  			  "%s: tried to set a GPIO tied to an IRQ as output\n",
  			  __func__);
-@@ -3828,8 +3877,8 @@ int gpiochip_lock_as_irq(struct gpio_chip *gc, unsigned int offset)
+@@ -3836,8 +3885,8 @@ int gpiochip_lock_as_irq(struct gpio_chip *gc, unsigned int offset)
  	}
  
  	/* To be valid for IRQ the line needs to be input or open drain */
@@ -78658,7 +78682,7 @@ diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_help
 diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
 --- a/drivers/gpu/drm/i915/display/intel_display.c
 +++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -7653,6 +7653,19 @@ int intel_atomic_commit(struct drm_device *dev, struct drm_atomic_state *_state,
+@@ -7665,6 +7665,19 @@ int intel_atomic_commit(struct drm_device *dev, struct drm_atomic_state *_state,
  				state->base.legacy_cursor_update = false;
  	}
  
@@ -81434,7 +81458,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  	}, {
  		.compatible = "innolux,at070tn92",
  		.data = &innolux_at070tn92,
-@@ -5008,6 +5078,9 @@ static const struct of_device_id platform_of_match[] = {
+@@ -5011,6 +5081,9 @@ static const struct of_device_id platform_of_match[] = {
  	}, {
  		.compatible = "rocktech,rk043fn48h",
  		.data = &rocktech_rk043fn48h,
@@ -81444,7 +81468,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  	}, {
  		.compatible = "rocktech,rk070er9427",
  		.data = &rocktech_rk070er9427,
-@@ -5365,6 +5438,9 @@ static const struct panel_desc_dsi osd101t2045_53ts = {
+@@ -5368,6 +5441,9 @@ static const struct panel_desc_dsi osd101t2045_53ts = {
  	.lanes = 4,
  };
  
@@ -81454,7 +81478,7 @@ diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-
  static const struct of_device_id dsi_of_match[] = {
  	{
  		.compatible = "auo,b080uan01",
-@@ -5387,21 +5463,138 @@ static const struct of_device_id dsi_of_match[] = {
+@@ -5390,21 +5466,138 @@ static const struct of_device_id dsi_of_match[] = {
  	}, {
  		.compatible = "osddisplays,osd101t2045-53ts",
  		.data = &osd101t2045_53ts
@@ -93571,7 +93595,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  
  	if (job->base.irq_fence)
  		dma_fence_put(job->base.irq_fence);
-@@ -409,17 +417,13 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
+@@ -411,17 +419,13 @@ v3d_csd_job_run(struct drm_sched_job *sched_job)
  	 *
  	 * XXX: Set the CFG7 register
  	 */
@@ -93590,7 +93614,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  }
  
  static void
-@@ -437,13 +441,13 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
+@@ -439,13 +443,13 @@ v3d_rewrite_csd_job_wg_counts_from_indirect(struct v3d_cpu_job *job)
  
  	wg_counts = (uint32_t *)(bo->vaddr + indirect_csd->offset);
  
@@ -93607,7 +93631,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	num_batches = DIV_ROUND_UP(indirect_csd->wg_size, 16) *
  		      (wg_counts[0] * wg_counts[1] * wg_counts[2]);
  
-@@ -572,7 +576,7 @@ static void
+@@ -574,7 +578,7 @@ static void
  v3d_reset_performance_queries(struct v3d_cpu_job *job)
  {
  	struct v3d_performance_query_info *performance_query = &job->performance_query;
@@ -93616,7 +93640,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	struct v3d_dev *v3d = job->base.v3d;
  	struct v3d_perfmon *perfmon;
  
-@@ -602,7 +606,7 @@ v3d_write_performance_query_result(struct v3d_cpu_job *job, void *data,
+@@ -604,7 +608,7 @@ v3d_write_performance_query_result(struct v3d_cpu_job *job, void *data,
  {
  	struct v3d_performance_query_info *performance_query =
  						&job->performance_query;
@@ -93625,7 +93649,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	struct v3d_performance_query *perf_query =
  			&performance_query->queries[query];
  	struct v3d_dev *v3d = job->base.v3d;
-@@ -685,8 +689,6 @@ v3d_cpu_job_run(struct drm_sched_job *sched_job)
+@@ -687,8 +691,6 @@ v3d_cpu_job_run(struct drm_sched_job *sched_job)
  	struct v3d_cpu_job *job = to_cpu_job(sched_job);
  	struct v3d_dev *v3d = job->base.v3d;
  
@@ -93634,7 +93658,7 @@ diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
  	if (job->job_type >= ARRAY_SIZE(cpu_job_function)) {
  		DRM_DEBUG_DRIVER("Unknown CPU job: %d\n", job->job_type);
  		return NULL;
-@@ -862,7 +864,7 @@ static const struct drm_sched_backend_ops v3d_cache_clean_sched_ops = {
+@@ -864,7 +866,7 @@ static const struct drm_sched_backend_ops v3d_cache_clean_sched_ops = {
  static const struct drm_sched_backend_ops v3d_cpu_sched_ops = {
  	.run_job = v3d_cpu_job_run,
  	.timedout_job = v3d_generic_job_timedout,
@@ -98582,7 +98606,7 @@ new file mode 100644
 diff --git a/drivers/gpu/drm/vc4/vc4_gem.c b/drivers/gpu/drm/vc4/vc4_gem.c
 --- a/drivers/gpu/drm/vc4/vc4_gem.c
 +++ b/drivers/gpu/drm/vc4/vc4_gem.c
-@@ -950,17 +950,11 @@ vc4_complete_exec(struct drm_device *dev, struct vc4_exec_info *exec)
+@@ -958,17 +958,11 @@ vc4_complete_exec(struct drm_device *dev, struct vc4_exec_info *exec)
  		drm_gem_object_put(&bo->base.base);
  	}
  
@@ -98705,7 +98729,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  #define SCRAMBLING_POLLING_DELAY_MS	1000
  
  static void vc4_hdmi_enable_scrambling(struct drm_encoder *encoder)
-@@ -845,6 +884,7 @@ static void vc4_hdmi_encoder_post_crtc_disable(struct drm_encoder *encoder,
+@@ -844,6 +883,7 @@ static void vc4_hdmi_encoder_post_crtc_disable(struct drm_encoder *encoder,
  {
  	struct vc4_hdmi *vc4_hdmi = encoder_to_vc4_hdmi(encoder);
  	struct drm_device *drm = vc4_hdmi->connector.dev;
@@ -98713,7 +98737,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	unsigned long flags;
  	int idx;
  
-@@ -861,14 +901,25 @@ static void vc4_hdmi_encoder_post_crtc_disable(struct drm_encoder *encoder,
+@@ -860,14 +900,25 @@ static void vc4_hdmi_encoder_post_crtc_disable(struct drm_encoder *encoder,
  
  	HDMI_WRITE(HDMI_VID_CTL, HDMI_READ(HDMI_VID_CTL) | VC4_HD_VID_CTL_CLRRGB);
  
@@ -98741,18 +98765,18 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
 +		spin_unlock_irqrestore(&vc4_hdmi->hw_lock, flags);
 +	}
  
- 	vc4_hdmi_disable_scrambling(encoder);
+ 	drm_dev_exit(idx);
  
-@@ -900,6 +951,8 @@ static void vc4_hdmi_encoder_post_crtc_powerdown(struct drm_encoder *encoder,
- 	if (vc4_hdmi->variant->phy_disable)
- 		vc4_hdmi->variant->phy_disable(vc4_hdmi);
+@@ -899,6 +950,8 @@ static void vc4_hdmi_encoder_post_crtc_powerdown(struct drm_encoder *encoder,
+ 
+ 	vc4_hdmi_disable_scrambling(encoder);
  
 +	/* we no longer require a minimum clock rate */
 +	clk_set_min_rate(vc4_hdmi->pixel_bvb_clock, 0);
  	clk_disable_unprepare(vc4_hdmi->pixel_bvb_clock);
  	clk_disable_unprepare(vc4_hdmi->pixel_clock);
  
-@@ -1488,7 +1541,6 @@ static void vc4_hdmi_encoder_pre_crtc_configure(struct drm_encoder *encoder,
+@@ -1487,7 +1540,6 @@ static void vc4_hdmi_encoder_pre_crtc_configure(struct drm_encoder *encoder,
  		goto err_put_runtime_pm;
  	}
  
@@ -98760,7 +98784,7 @@ diff --git a/drivers/gpu/drm/vc4/vc4_hdmi.c b/drivers/gpu/drm/vc4/vc4_hdmi.c
  	vc4_hdmi_cec_update_clk_div(vc4_hdmi);
  
  	if (tmds_char_rate > 297000000)
-@@ -1594,10 +1646,13 @@ static void vc4_hdmi_encoder_post_crtc_enable(struct drm_encoder *encoder,
+@@ -1595,10 +1647,13 @@ static void vc4_hdmi_encoder_post_crtc_enable(struct drm_encoder *encoder,
  	spin_lock_irqsave(&vc4_hdmi->hw_lock, flags);
  
  	HDMI_WRITE(HDMI_VID_CTL,
@@ -105517,9 +105541,9 @@ new file mode 100644
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -258,6 +258,9 @@
- #define USB_VENDOR_ID_BAANTO		0x2453
- #define USB_DEVICE_ID_BAANTO_MT_190W2	0x0100
+@@ -261,6 +261,9 @@
+ #define USB_VENDOR_ID_BEITONG		0x20dd
+ #define USB_DEVICE_ID_BEITONG_KP20D	0x5159
  
 +#define USB_VENDOR_ID_BEKEN		0x25a7
 +#define USB_DEVICE_ID_AIRMOUSE_T3	0x2402
@@ -105527,7 +105551,7 @@ diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
  #define USB_VENDOR_ID_BELKIN		0x050d
  #define USB_DEVICE_ID_FLIP_KVM		0x3201
  
-@@ -1488,6 +1491,9 @@
+@@ -1494,6 +1497,9 @@
  #define USB_VENDOR_ID_XIAOMI		0x2717
  #define USB_DEVICE_ID_MI_SILENT_MOUSE	0x5014
  
@@ -105540,15 +105564,15 @@ diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
 diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
 --- a/drivers/hid/hid-quirks.c
 +++ b/drivers/hid/hid-quirks.c
-@@ -45,6 +45,7 @@ static const struct hid_device_id hid_quirks[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_CS682), HID_QUIRK_NOGET },
+@@ -46,6 +46,7 @@ static const struct hid_device_id hid_quirks[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_CS692), HID_QUIRK_NOGET },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_UC100KM), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_BEITONG, USB_DEVICE_ID_BEITONG_KP20D), HID_QUIRK_ALWAYS_POLL },
 +	{ HID_USB_DEVICE(USB_VENDOR_ID_BEKEN, USB_DEVICE_ID_AIRMOUSE_T3), HID_QUIRK_INCREMENT_USAGE_ON_DUPLICATE },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_MULTI_TOUCH), HID_QUIRK_MULTI_INPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE), HID_QUIRK_ALWAYS_POLL },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE2), HID_QUIRK_ALWAYS_POLL },
-@@ -219,6 +220,7 @@ static const struct hid_device_id hid_quirks[] = {
+@@ -223,6 +224,7 @@ static const struct hid_device_id hid_quirks[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_WISEGROUP, USB_DEVICE_ID_QUAD_USB_JOYPAD), HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_XIN_MO, USB_DEVICE_ID_XIN_MO_DUAL_ARCADE), HID_QUIRK_MULTI_INPUT },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_GROUP_AUDIO), HID_QUIRK_NOGET },
@@ -106326,7 +106350,7 @@ new file mode 100644
 diff --git a/drivers/hwmon/sht3x.c b/drivers/hwmon/sht3x.c
 --- a/drivers/hwmon/sht3x.c
 +++ b/drivers/hwmon/sht3x.c
-@@ -962,19 +962,19 @@ static int sht3x_probe(struct i2c_client *client)
+@@ -965,19 +965,19 @@ static int sht3x_probe(struct i2c_client *client)
  	return PTR_ERR_OR_ZERO(hwmon_dev);
  }
  
@@ -107423,7 +107447,7 @@ diff --git a/drivers/i2c/busses/i2c-designware-master.c b/drivers/i2c/busses/i2c
  		while (buf_len > 0 && tx_limit > 0 && rx_limit > 0) {
  			u32 cmd = 0;
  
-@@ -902,14 +966,15 @@ static const struct i2c_algorithm i2c_dw_algo = {
+@@ -910,14 +974,15 @@ static const struct i2c_algorithm i2c_dw_algo = {
  };
  
  static const struct i2c_adapter_quirks i2c_dw_quirks = {
@@ -107441,7 +107465,7 @@ diff --git a/drivers/i2c/busses/i2c-designware-master.c b/drivers/i2c/busses/i2c
  
  	dev->master_cfg = DW_IC_CON_MASTER | DW_IC_CON_SLAVE_DISABLE |
  			  DW_IC_CON_RESTART_EN;
-@@ -991,6 +1056,7 @@ int i2c_dw_probe_master(struct dw_i2c_dev *dev)
+@@ -999,6 +1064,7 @@ int i2c_dw_probe_master(struct dw_i2c_dev *dev)
  	struct i2c_adapter *adap = &dev->adapter;
  	unsigned long irq_flags;
  	unsigned int ic_con;
@@ -107449,7 +107473,7 @@ diff --git a/drivers/i2c/busses/i2c-designware-master.c b/drivers/i2c/busses/i2c
  	int ret;
  
  	init_completion(&dev->cmd_complete);
-@@ -1025,7 +1091,11 @@ int i2c_dw_probe_master(struct dw_i2c_dev *dev)
+@@ -1033,7 +1099,11 @@ int i2c_dw_probe_master(struct dw_i2c_dev *dev)
  	if (ret)
  		return ret;
  
@@ -134906,7 +134930,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  		i2c_wr8_and_or(sd, VOUT_SET2,
  				~(MASK_SEL422 | MASK_VOUT_422FIL_100) & 0xff,
  				0x00);
-@@ -1325,11 +1336,26 @@ static int tc358743_log_status(struct v4l2_subdev *sd)
+@@ -1326,11 +1337,26 @@ static int tc358743_log_status(struct v4l2_subdev *sd)
  	v4l2_info(sd, "Stopped: %s\n",
  			(i2c_rd16(sd, CSI_STATUS) & MASK_S_HLT) ?
  			"yes" : "no");
@@ -134938,7 +134962,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  
  	v4l2_info(sd, "-----%s status-----\n", is_hdmi(sd) ? "HDMI" : "DVI-D");
  	v4l2_info(sd, "HDCP encrypted content: %s\n",
-@@ -1666,11 +1692,18 @@ static int tc358743_enum_mbus_code(struct v4l2_subdev *sd,
+@@ -1667,11 +1693,18 @@ static int tc358743_enum_mbus_code(struct v4l2_subdev *sd,
  {
  	switch (code->index) {
  	case 0:
@@ -134958,7 +134982,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  	default:
  		return -EINVAL;
  	}
-@@ -1680,6 +1713,7 @@ static int tc358743_enum_mbus_code(struct v4l2_subdev *sd,
+@@ -1681,6 +1714,7 @@ static int tc358743_enum_mbus_code(struct v4l2_subdev *sd,
  static u32 tc358743_g_colorspace(u32 code)
  {
  	switch (code) {
@@ -134966,7 +134990,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  	case MEDIA_BUS_FMT_RGB888_1X24:
  		return V4L2_COLORSPACE_SRGB;
  	case MEDIA_BUS_FMT_UYVY8_1X16:
-@@ -1717,7 +1751,8 @@ static int tc358743_set_fmt(struct v4l2_subdev *sd,
+@@ -1718,7 +1752,8 @@ static int tc358743_set_fmt(struct v4l2_subdev *sd,
  	u32 code = format->format.code; /* is overwritten by get_fmt */
  	int ret = tc358743_get_fmt(sd, sd_state, format);
  
@@ -134976,7 +135000,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  	    code == MEDIA_BUS_FMT_UYVY8_1X16)
  		format->format.code = code;
  	format->format.colorspace = tc358743_g_colorspace(format->format.code);
-@@ -1980,6 +2015,7 @@ static int tc358743_probe_of(struct tc358743_state *state)
+@@ -1981,6 +2016,7 @@ static int tc358743_probe_of(struct tc358743_state *state)
  	/*
  	 * The CSI bps per lane must be between 62.5 Mbps and 1 Gbps.
  	 * The default is 594 Mbps for 4-lane 1080p60 or 2-lane 720p60.
@@ -134984,7 +135008,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  	 */
  	bps_pr_lane = 2 * endpoint.link_frequencies[0];
  	if (bps_pr_lane < 62500000U || bps_pr_lane > 1000000000U) {
-@@ -1993,23 +2029,42 @@ static int tc358743_probe_of(struct tc358743_state *state)
+@@ -1994,23 +2030,42 @@ static int tc358743_probe_of(struct tc358743_state *state)
  			       state->pdata.refclk_hz * state->pdata.pll_prd;
  
  	/*
@@ -135041,7 +135065,7 @@ diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
  
  	state->reset_gpio = devm_gpiod_get_optional(dev, "reset",
  						    GPIOD_OUT_LOW);
-@@ -2117,7 +2172,7 @@ static int tc358743_probe(struct i2c_client *client)
+@@ -2118,7 +2173,7 @@ static int tc358743_probe(struct i2c_client *client)
  	if (err < 0)
  		goto err_hdl;
  
@@ -150784,7 +150808,7 @@ diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/t
  
  	if (ctx->is_enc)
  		v4l2_m2m_job_finish(dev->stateful_enc.m2m_dev, ctx->fh.m2m_ctx);
-@@ -1523,8 +1525,12 @@ static void vicodec_return_bufs(struct vb2_queue *q, u32 state)
+@@ -1533,8 +1535,12 @@ static void vicodec_return_bufs(struct vb2_queue *q, u32 state)
  			vbuf = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
  		if (vbuf == NULL)
  			return;
@@ -150799,7 +150823,7 @@ diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/t
  		spin_lock(ctx->lock);
  		v4l2_m2m_buf_done(vbuf, state);
  		spin_unlock(ctx->lock);
-@@ -1677,6 +1683,7 @@ static void vicodec_buf_request_complete(struct vb2_buffer *vb)
+@@ -1687,6 +1693,7 @@ static void vicodec_buf_request_complete(struct vb2_buffer *vb)
  	struct vicodec_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
  
  	v4l2_ctrl_request_complete(vb->req_obj.req, &ctx->hdl);
@@ -150807,7 +150831,7 @@ diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/t
  }
  
  
-@@ -2001,6 +2008,12 @@ static int vicodec_request_validate(struct media_request *req)
+@@ -2011,6 +2018,12 @@ static int vicodec_request_validate(struct media_request *req)
  	return vb2_request_validate(req);
  }
  
@@ -150820,7 +150844,7 @@ diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/t
  static const struct v4l2_file_operations vicodec_fops = {
  	.owner		= THIS_MODULE,
  	.open		= vicodec_open,
-@@ -2021,7 +2034,7 @@ static const struct video_device vicodec_videodev = {
+@@ -2031,7 +2044,7 @@ static const struct video_device vicodec_videodev = {
  
  static const struct media_device_ops vicodec_m2m_media_ops = {
  	.req_validate	= vicodec_request_validate,
@@ -150832,7 +150856,7 @@ diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/t
 diff --git a/drivers/media/usb/dvb-usb-v2/rtl28xxu.c b/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
 --- a/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
 +++ b/drivers/media/usb/dvb-usb-v2/rtl28xxu.c
-@@ -1964,6 +1964,10 @@ static const struct usb_device_id rtl28xxu_id_table[] = {
+@@ -1974,6 +1974,10 @@ static const struct usb_device_id rtl28xxu_id_table[] = {
  		&rtl28xxu_props, "Compro VideoMate U650F", NULL) },
  	{ DVB_USB_DEVICE(USB_VID_KWORLD_2, 0xd394,
  		&rtl28xxu_props, "MaxMedia HU394-T", NULL) },
@@ -160496,7 +160520,7 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  
  static inline void bcmgenet_writel(u32 value, void __iomem *offset)
  {
-@@ -2520,6 +2526,11 @@ static void reset_umac(struct bcmgenet_priv *priv)
+@@ -2523,6 +2529,11 @@ static void reset_umac(struct bcmgenet_priv *priv)
  	bcmgenet_rbuf_ctrl_set(priv, 0);
  	udelay(10);
  
@@ -160508,16 +160532,7 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  	/* issue soft reset and disable MAC while updating its registers */
  	spin_lock_bh(&priv->reg_lock);
  	bcmgenet_umac_writel(priv, CMD_SW_RESET, UMAC_CMD);
-@@ -2682,7 +2693,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
- 
- 	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_PROD_INDEX);
- 	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_CONS_INDEX);
--	bcmgenet_tdma_ring_writel(priv, index, 1, DMA_MBUF_DONE_THRESH);
-+	bcmgenet_tdma_ring_writel(priv, index, 10, DMA_MBUF_DONE_THRESH);
- 	/* Disable rate control for now */
- 	bcmgenet_tdma_ring_writel(priv, index, flow_period_val,
- 				  TDMA_FLOW_PERIOD);
-@@ -3360,6 +3371,17 @@ static int bcmgenet_open(struct net_device *dev)
+@@ -3327,6 +3338,17 @@ static int bcmgenet_open(struct net_device *dev)
  
  	bcmgenet_phy_pause_set(dev, priv->rx_pause, priv->tx_pause);
  
@@ -160535,14 +160550,18 @@ diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethern
  	bcmgenet_netif_start(dev);
  
  	netif_tx_start_all_queues(dev);
-@@ -4089,6 +4111,7 @@ static int bcmgenet_probe(struct platform_device *pdev)
+@@ -4064,9 +4086,10 @@ static int bcmgenet_probe(struct platform_device *pdev)
  		priv->rx_rings[i].priv = priv;
  		priv->rx_rings[i].index = i;
  		priv->rx_rings[i].rx_max_coalesced_frames = 1;
 +		priv->rx_rings[i].rx_coalesce_usecs = 50;
  	}
+ 	for (i = 0; i <= priv->hw_params->tx_queues; i++)
+-		priv->tx_rings[i].tx_max_coalesced_frames = 1;
++		priv->tx_rings[i].tx_max_coalesced_frames = 10;
  
  	/* Initialize u64 stats seq counter for 32bit machines */
+ 	for (i = 0; i <= GENET_MAX_MQ_CNT; i++) {
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.h b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
@@ -162320,7 +162339,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  	mutex_lock(&phydev->lock);
  	phy_read_status(phydev);
  	link = phydev->link;
-@@ -1848,14 +1865,11 @@ static int lan78xx_get_eee(struct net_device *net, struct ethtool_keee *edata)
+@@ -1851,14 +1868,11 @@ static int lan78xx_get_eee(struct net_device *net, struct ethtool_keee *edata)
  	if (ret < 0)
  		goto exit;
  
@@ -162338,7 +162357,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  
  	ret = 0;
  exit:
-@@ -2081,6 +2095,7 @@ static const struct ethtool_ops lan78xx_ethtool_ops = {
+@@ -2084,6 +2098,7 @@ static const struct ethtool_ops lan78xx_ethtool_ops = {
  	.set_link_ksettings = lan78xx_set_link_ksettings,
  	.get_regs_len	= lan78xx_get_regs_len,
  	.get_regs	= lan78xx_get_regs,
@@ -162346,7 +162365,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  };
  
  static int lan78xx_init_mac_address(struct lan78xx_net *dev)
-@@ -2583,7 +2598,26 @@ static int lan78xx_phy_init(struct lan78xx_net *dev)
+@@ -2586,7 +2601,26 @@ static int lan78xx_phy_init(struct lan78xx_net *dev)
  	mii_adv_to_linkmode_adv_t(fc, mii_adv);
  	linkmode_or(phydev->advertising, fc, phydev->advertising);
  
@@ -162374,7 +162393,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  
  	if (phydev->mdio.dev.of_node) {
  		u32 reg;
-@@ -2909,6 +2943,11 @@ static int lan78xx_reset(struct lan78xx_net *dev)
+@@ -2912,6 +2946,11 @@ static int lan78xx_reset(struct lan78xx_net *dev)
  	int ret;
  	u32 buf;
  	u8 sig;
@@ -162386,7 +162405,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  
  	ret = lan78xx_read_reg(dev, HW_CFG, &buf);
  	if (ret < 0)
-@@ -2977,6 +3016,10 @@ static int lan78xx_reset(struct lan78xx_net *dev)
+@@ -2980,6 +3019,10 @@ static int lan78xx_reset(struct lan78xx_net *dev)
  	buf |= HW_CFG_CLK125_EN_;
  	buf |= HW_CFG_REFCLK25_EN_;
  
@@ -162397,7 +162416,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  	ret = lan78xx_write_reg(dev, HW_CFG, buf);
  	if (ret < 0)
  		return ret;
-@@ -3079,6 +3122,9 @@ static int lan78xx_reset(struct lan78xx_net *dev)
+@@ -3082,6 +3125,9 @@ static int lan78xx_reset(struct lan78xx_net *dev)
  			buf |= MAC_CR_AUTO_DUPLEX_ | MAC_CR_AUTO_SPEED_;
  		}
  	}
@@ -162407,7 +162426,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  	ret = lan78xx_write_reg(dev, MAC_CR, buf);
  	if (ret < 0)
  		return ret;
-@@ -3476,8 +3522,14 @@ static int lan78xx_bind(struct lan78xx_net *dev, struct usb_interface *intf)
+@@ -3479,8 +3525,14 @@ static int lan78xx_bind(struct lan78xx_net *dev, struct usb_interface *intf)
  	if (DEFAULT_RX_CSUM_ENABLE)
  		dev->net->features |= NETIF_F_RXCSUM;
  
@@ -162424,7 +162443,7 @@ diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
  
  	if (DEFAULT_VLAN_RX_OFFLOAD)
  		dev->net->features |= NETIF_F_HW_VLAN_CTAG_RX;
-@@ -4447,7 +4499,13 @@ static int lan78xx_probe(struct usb_interface *intf,
+@@ -4450,7 +4502,13 @@ static int lan78xx_probe(struct usb_interface *intf,
  	if (ret < 0)
  		goto out4;
  
@@ -162833,7 +162852,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drive
  	list_add_tail(&vif->list, &cfg->vif_list);
  	return vif;
  }
-@@ -6706,6 +6832,122 @@ static s32 brcmf_notify_vif_event(struct brcmf_if *ifp,
+@@ -6713,6 +6839,122 @@ static s32 brcmf_notify_vif_event(struct brcmf_if *ifp,
  	return -EINVAL;
  }
  
@@ -162956,7 +162975,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drive
  static void brcmf_init_conf(struct brcmf_cfg80211_conf *conf)
  {
  	conf->frag_threshold = (u32)-1;
-@@ -6750,7 +6992,16 @@ static void brcmf_register_event_handlers(struct brcmf_cfg80211_info *cfg)
+@@ -6757,7 +6999,16 @@ static void brcmf_register_event_handlers(struct brcmf_cfg80211_info *cfg)
  			    brcmf_p2p_notify_action_tx_complete);
  	brcmf_fweh_register(cfg->pub, BRCMF_E_PSK_SUP,
  			    brcmf_notify_connect_status);
@@ -162974,7 +162993,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drive
  }
  
  static void brcmf_deinit_priv_mem(struct brcmf_cfg80211_info *cfg)
-@@ -7337,6 +7588,7 @@ brcmf_txrx_stypes[NUM_NL80211_IFTYPES] = {
+@@ -7344,6 +7595,7 @@ brcmf_txrx_stypes[NUM_NL80211_IFTYPES] = {
  	[NL80211_IFTYPE_STATION] = {
  		.tx = 0xffff,
  		.rx = BIT(IEEE80211_STYPE_ACTION >> 4) |
@@ -162982,7 +163001,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drive
  		      BIT(IEEE80211_STYPE_PROBE_REQ >> 4)
  	},
  	[NL80211_IFTYPE_P2P_CLIENT] = {
-@@ -7642,6 +7894,8 @@ static int brcmf_setup_wiphy(struct wiphy *wiphy, struct brcmf_if *ifp)
+@@ -7649,6 +7901,8 @@ static int brcmf_setup_wiphy(struct wiphy *wiphy, struct brcmf_if *ifp)
  			wiphy_ext_feature_set(wiphy,
  					      NL80211_EXT_FEATURE_SAE_OFFLOAD_AP);
  	}
@@ -162991,7 +163010,7 @@ diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drive
  	wiphy->mgmt_stypes = brcmf_txrx_stypes;
  	wiphy->max_remain_on_channel_duration = 5000;
  	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_PNO)) {
-@@ -8183,31 +8437,45 @@ static void brcmf_cfg80211_reg_notifier(struct wiphy *wiphy,
+@@ -8190,31 +8444,45 @@ static void brcmf_cfg80211_reg_notifier(struct wiphy *wiphy,
  	struct brcmf_if *ifp = brcmf_get_ifp(cfg->pub, 0);
  	struct brcmf_pub *drvr = cfg->pub;
  	struct brcmf_fil_country_le ccreq;
@@ -165495,7 +165514,7 @@ diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -6274,6 +6274,22 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b0, aspm_l1_acceptable_latency
+@@ -6299,6 +6299,22 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b0, aspm_l1_acceptable_latency
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b1, aspm_l1_acceptable_latency);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c0, aspm_l1_acceptable_latency);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c1, aspm_l1_acceptable_latency);
@@ -171462,7 +171481,7 @@ diff --git a/drivers/reset/reset-brcmstb-rescal.c b/drivers/reset/reset-brcmstb-
 diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
 --- a/drivers/rtc/Kconfig
 +++ b/drivers/rtc/Kconfig
-@@ -223,6 +223,17 @@ config RTC_DRV_AC100
+@@ -244,6 +244,17 @@ config RTC_DRV_AC100
  	  This driver can also be built as a module. If so, the module
  	  will be called rtc-ac100.
  
@@ -172009,7 +172028,7 @@ diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
  	int ret, i;
  	u32 cs;
  
-@@ -1304,6 +1305,10 @@ static int bcm2835_spi_setup(struct spi_device *spi)
+@@ -1306,6 +1307,10 @@ static int bcm2835_spi_setup(struct spi_device *spi)
  	if (i == ARRAY_SIZE(pinctrl_compats))
  		return 0;
  
@@ -172020,7 +172039,7 @@ diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
  	/*
  	 * TODO: The code below is a slightly better alternative to the utter
  	 * abuse of the GPIO API that I found here before. It creates a
-@@ -1350,6 +1355,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
+@@ -1352,6 +1357,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
  {
  	struct spi_controller *ctlr;
  	struct bcm2835_spi *bs;
@@ -172028,7 +172047,7 @@ diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
  	int err;
  
  	ctlr = devm_spi_alloc_host(&pdev->dev, sizeof(*bs));
-@@ -1373,10 +1379,11 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
+@@ -1375,10 +1381,11 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
  	bs = spi_controller_get_devdata(ctlr);
  	bs->ctlr = ctlr;
  
@@ -185760,7 +185779,7 @@ diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_
 diff --git a/drivers/tty/serial/Kconfig b/drivers/tty/serial/Kconfig
 --- a/drivers/tty/serial/Kconfig
 +++ b/drivers/tty/serial/Kconfig
-@@ -1600,6 +1600,17 @@ config SERIAL_ESP32_ACM
+@@ -1601,6 +1601,17 @@ config SERIAL_ESP32_ACM
  	  snippet may be used:
  	    earlycon=esp32s3acm,mmio32,0x60038000
  
@@ -185853,7 +185872,7 @@ diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
  		if (!kfifo_peek(&tport->xmit_fifo, &c))
  			break;
  
-@@ -2792,6 +2818,11 @@ static int pl011_probe(struct amba_device *dev, const struct amba_id *id)
+@@ -2805,6 +2831,11 @@ static int pl011_probe(struct amba_device *dev, const struct amba_id *id)
  	if (IS_ERR(uap->clk))
  		return PTR_ERR(uap->clk);
  
@@ -185865,7 +185884,7 @@ diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
  	uap->reg_offset = vendor->reg_offset;
  	uap->vendor = vendor;
  	uap->fifosize = vendor->get_fifosize(dev);
-@@ -2964,6 +2995,87 @@ static struct platform_driver arm_sbsa_uart_platform_driver = {
+@@ -2977,6 +3008,87 @@ static struct platform_driver arm_sbsa_uart_platform_driver = {
  	},
  };
  
@@ -185953,7 +185972,7 @@ diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
  static const struct amba_id pl011_ids[] = {
  	{
  		.id	= 0x00041011,
-@@ -2997,12 +3109,15 @@ static int __init pl011_init(void)
+@@ -3010,12 +3122,15 @@ static int __init pl011_init(void)
  
  	if (platform_driver_register(&arm_sbsa_uart_platform_driver))
  		pr_warn("could not register SBSA UART platform driver\n");
@@ -186539,7 +186558,7 @@ new file mode 100644
 diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
 --- a/drivers/tty/serial/sc16is7xx.c
 +++ b/drivers/tty/serial/sc16is7xx.c
-@@ -839,6 +839,8 @@ static bool sc16is7xx_port_irq(struct sc16is7xx_port *s, int portno)
+@@ -843,6 +843,8 @@ static bool sc16is7xx_port_irq(struct sc16is7xx_port *s, int portno)
  
  		if (rxlen)
  			sc16is7xx_handle_rx(port, rxlen, iir);
@@ -186548,7 +186567,7 @@ diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
  		break;
  		/* CTSRTS interrupt comes only when CTS goes inactive */
  	case SC16IS7XX_IIR_CTSRTS_SRC:
-@@ -1216,6 +1218,9 @@ static int sc16is7xx_startup(struct uart_port *port)
+@@ -1220,6 +1222,9 @@ static int sc16is7xx_startup(struct uart_port *port)
  	      SC16IS7XX_IER_MSI_BIT;
  	sc16is7xx_port_write(port, SC16IS7XX_IER_REG, val);
  
@@ -186558,7 +186577,7 @@ diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
  	/* Enable modem status polling */
  	uart_port_lock_irqsave(port, &flags);
  	sc16is7xx_enable_ms(port);
-@@ -1495,7 +1500,7 @@ static int sc16is7xx_setup_mctrl_ports(struct sc16is7xx_port *s,
+@@ -1499,7 +1504,7 @@ static int sc16is7xx_setup_mctrl_ports(struct sc16is7xx_port *s,
  }
  
  static const struct serial_rs485 sc16is7xx_rs485_supported = {
@@ -186646,7 +186665,7 @@ diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
  /**
   * usb_disable_endpoint -- Disable an endpoint by address
   * @dev: the device whose endpoint is being disabled
-@@ -2244,6 +2259,85 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+@@ -2245,6 +2260,85 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
  	if (cp->string == NULL &&
  			!(dev->quirks & USB_QUIRK_CONFIG_INTF_STRINGS))
  		cp->string = usb_cache_string(dev, cp->desc.iConfiguration);
@@ -247125,7 +247144,7 @@ diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
  	}
  
  	/* This function gets called from contexts where it cannot sleep */
-@@ -3651,6 +3695,48 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
+@@ -3649,6 +3693,48 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
  	return 1;
  }
  
@@ -247174,7 +247193,7 @@ diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
  /* This is very similar to what ehci-q.c qtd_fill() does */
  int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
  		struct urb *urb, int slot_id, unsigned int ep_index)
-@@ -3805,6 +3891,8 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
+@@ -3802,6 +3888,8 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
  	}
  
  	check_trb_math(urb, enqd_len);
@@ -247183,7 +247202,7 @@ diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
  	giveback_first_trb(xhci, slot_id, ep_index, urb->stream_id,
  			start_cycle, start_trb);
  	return 0;
-@@ -3953,6 +4041,8 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
+@@ -3950,6 +4038,8 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
  			/* Event on completion */
  			field | TRB_IOC | TRB_TYPE(TRB_STATUS) | ep_ring->cycle_state);
  
@@ -249486,8 +249505,8 @@ diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
 +	if (fullscreen_logo_enabled)
 +		logo_height = info->var.yres - vc->vc_font.height;
  	logo_lines = DIV_ROUND_UP(logo_height, vc->vc_font.height);
- 	q = (unsigned short *) (vc->vc_origin +
- 				vc->vc_size_row * rows);
+ 	logo_lines = min(logo_lines, rows);
+ 	logo_lines = min(logo_lines, new_rows - 1);
 diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
 --- a/drivers/video/fbdev/core/fbmem.c
 +++ b/drivers/video/fbdev/core/fbmem.c
@@ -256949,7 +256968,7 @@ diff --git a/lib/earlycpio.c b/lib/earlycpio.c
 diff --git a/mm/cma.c b/mm/cma.c
 --- a/mm/cma.c
 +++ b/mm/cma.c
-@@ -602,3 +602,39 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
+@@ -604,3 +604,39 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
  
  	return 0;
  }
@@ -257029,7 +257048,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  };
  
  static bool migrate_folio_add(struct folio *folio, struct list_head *foliolist,
-@@ -900,6 +909,7 @@ static void get_policy_nodemask(struct mempolicy *pol, nodemask_t *nodes)
+@@ -899,6 +908,7 @@ static void get_policy_nodemask(struct mempolicy *pol, nodemask_t *nodes)
  	case MPOL_PREFERRED:
  	case MPOL_PREFERRED_MANY:
  	case MPOL_WEIGHTED_INTERLEAVE:
@@ -257037,7 +257056,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  		*nodes = pol->nodes;
  		break;
  	case MPOL_LOCAL:
-@@ -1615,12 +1625,21 @@ SYSCALL_DEFINE6(mbind, unsigned long, start, unsigned long, len,
+@@ -1614,12 +1624,21 @@ SYSCALL_DEFINE6(mbind, unsigned long, start, unsigned long, len,
  static long kernel_set_mempolicy(int mode, const unsigned long __user *nmask,
  				 unsigned long maxnode)
  {
@@ -257059,7 +257078,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  	if (err)
  		return err;
  
-@@ -1908,6 +1927,27 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
+@@ -1907,6 +1926,27 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
  	return nid;
  }
  
@@ -257087,7 +257106,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  /*
   * Depending on the memory policy provide a node from which to allocate the
   * next slab entry.
-@@ -1953,6 +1993,9 @@ unsigned int mempolicy_slab_node(void)
+@@ -1952,6 +1992,9 @@ unsigned int mempolicy_slab_node(void)
  	case MPOL_LOCAL:
  		return node;
  
@@ -257097,7 +257116,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  	default:
  		BUG();
  	}
-@@ -2033,6 +2076,33 @@ static unsigned int interleave_nid(struct mempolicy *pol, pgoff_t ilx)
+@@ -2032,6 +2075,33 @@ static unsigned int interleave_nid(struct mempolicy *pol, pgoff_t ilx)
  	return nid;
  }
  
@@ -257131,7 +257150,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  /*
   * Return a nodemask representing a mempolicy for filtering nodes for
   * page allocation, together with preferred node id (or the input node id).
-@@ -2076,11 +2146,20 @@ static nodemask_t *policy_nodemask(gfp_t gfp, struct mempolicy *pol,
+@@ -2075,11 +2145,20 @@ static nodemask_t *policy_nodemask(gfp_t gfp, struct mempolicy *pol,
  			weighted_interleave_nodes(pol) :
  			weighted_interleave_nid(pol, ilx);
  		break;
@@ -257152,7 +257171,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  #ifdef CONFIG_HUGETLBFS
  /*
   * huge_node(@vma, @addr, @gfp_flags, @mpol)
-@@ -2138,6 +2217,7 @@ bool init_nodemask_of_mempolicy(nodemask_t *mask)
+@@ -2137,6 +2216,7 @@ bool init_nodemask_of_mempolicy(nodemask_t *mask)
  	case MPOL_BIND:
  	case MPOL_INTERLEAVE:
  	case MPOL_WEIGHTED_INTERLEAVE:
@@ -257160,7 +257179,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  		*mask = mempolicy->nodes;
  		break;
  
-@@ -2618,6 +2698,7 @@ bool __mpol_equal(struct mempolicy *a, struct mempolicy *b)
+@@ -2627,6 +2707,7 @@ bool __mpol_equal(struct mempolicy *a, struct mempolicy *b)
  	case MPOL_PREFERRED:
  	case MPOL_PREFERRED_MANY:
  	case MPOL_WEIGHTED_INTERLEAVE:
@@ -257168,7 +257187,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  		return !!nodes_equal(a->nodes, b->nodes);
  	case MPOL_LOCAL:
  		return true;
-@@ -2809,6 +2890,10 @@ int mpol_misplaced(struct folio *folio, struct vm_fault *vmf,
+@@ -2818,6 +2899,10 @@ int mpol_misplaced(struct folio *folio, struct vm_fault *vmf,
  		polnid = zonelist_node_idx(z);
  		break;
  
@@ -257179,7 +257198,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  	default:
  		BUG();
  	}
-@@ -3137,7 +3222,9 @@ void __init numa_policy_init(void)
+@@ -3146,7 +3231,9 @@ void __init numa_policy_init(void)
  /* Reset policy of current process to default */
  void numa_default_policy(void)
  {
@@ -257190,7 +257209,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  }
  
  /*
-@@ -3152,9 +3239,9 @@ static const char * const policy_modes[] =
+@@ -3161,9 +3248,9 @@ static const char * const policy_modes[] =
  	[MPOL_WEIGHTED_INTERLEAVE] = "weighted interleave",
  	[MPOL_LOCAL]      = "local",
  	[MPOL_PREFERRED_MANY]  = "prefer (many)",
@@ -257201,7 +257220,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  /**
   * mpol_parse_str - parse string to mempolicy, for tmpfs mpol mount option.
   * @str:  string containing mempolicy to parse
-@@ -3167,13 +3254,18 @@ static const char * const policy_modes[] =
+@@ -3176,13 +3263,18 @@ static const char * const policy_modes[] =
   */
  int mpol_parse_str(char *str, struct mempolicy **mpol)
  {
@@ -257221,7 +257240,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  	if (flags)
  		*flags++ = '\0';	/* terminate mode string */
  
-@@ -3210,6 +3302,7 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+@@ -3219,6 +3311,7 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
  		break;
  	case MPOL_INTERLEAVE:
  	case MPOL_WEIGHTED_INTERLEAVE:
@@ -257229,7 +257248,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  		/*
  		 * Default to online nodes with memory if no nodelist
  		 */
-@@ -3253,9 +3346,16 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+@@ -3262,9 +3355,16 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
  			goto out;
  	}
  
@@ -257249,7 +257268,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  
  	/*
  	 * Save nodes for mpol_to_str() to show the tmpfs mount options
-@@ -3288,7 +3388,30 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+@@ -3297,7 +3397,30 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
  		*mpol = new;
  	return err;
  }
@@ -257281,7 +257300,7 @@ diff --git a/mm/mempolicy.c b/mm/mempolicy.c
  
  /**
   * mpol_to_str - format a mempolicy structure for printing
-@@ -3325,6 +3448,7 @@ void mpol_to_str(char *buffer, int maxlen, struct mempolicy *pol)
+@@ -3334,6 +3457,7 @@ void mpol_to_str(char *buffer, int maxlen, struct mempolicy *pol)
  	case MPOL_BIND:
  	case MPOL_INTERLEAVE:
  	case MPOL_WEIGHTED_INTERLEAVE:
@@ -257322,7 +257341,7 @@ diff --git a/mm/numa_emulation.c b/mm/numa_emulation.c
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -234,6 +234,27 @@ EXPORT_SYMBOL(node_states);
+@@ -235,6 +235,27 @@ EXPORT_SYMBOL(node_states);
  
  gfp_t gfp_allowed_mask __read_mostly = GFP_BOOT_MASK;
  
@@ -257350,7 +257369,7 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  #ifdef CONFIG_HUGETLB_PAGE_SIZE_VARIABLE
  unsigned int pageblock_order __read_mostly;
  #endif
-@@ -2298,12 +2319,13 @@ __rmqueue(struct zone *zone, unsigned int order, int migratetype,
+@@ -2311,12 +2332,13 @@ __rmqueue(struct zone *zone, unsigned int order, int migratetype,
  	if (IS_ENABLED(CONFIG_CMA)) {
  		/*
  		 * Balance movable allocations between regular and CMA areas by
@@ -257382,7 +257401,7 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -5116,6 +5116,8 @@ static const struct {
+@@ -5191,6 +5191,8 @@ static const struct {
   */
  static int hci_dev_setup_sync(struct hci_dev *hdev)
  {
@@ -257391,7 +257410,7 @@ diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
  	int ret = 0;
  	bool invalid_bdaddr;
  	size_t i;
-@@ -5144,7 +5146,8 @@ static int hci_dev_setup_sync(struct hci_dev *hdev)
+@@ -5219,7 +5221,8 @@ static int hci_dev_setup_sync(struct hci_dev *hdev)
  			 test_bit(HCI_QUIRK_USE_BDADDR_PROPERTY, &hdev->quirks);
  	if (!ret) {
  		if (test_bit(HCI_QUIRK_USE_BDADDR_PROPERTY, &hdev->quirks) &&
@@ -284830,7 +284849,7 @@ new file mode 100644
 diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
 --- a/sound/soc/dwc/dwc-i2s.c
 +++ b/sound/soc/dwc/dwc-i2s.c
-@@ -209,12 +209,21 @@ static void i2s_start(struct dw_i2s_dev *dev,
+@@ -210,12 +210,21 @@ static void i2s_start(struct dw_i2s_dev *dev,
  static void i2s_stop(struct dw_i2s_dev *dev,
  		struct snd_pcm_substream *substream)
  {
@@ -284856,7 +284875,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  
  	if (!(dev->use_pio || dev->is_jh7110))
  		i2s_disable_dma(dev, substream->stream);
-@@ -224,14 +233,39 @@ static void i2s_stop(struct dw_i2s_dev *dev,
+@@ -225,14 +234,39 @@ static void i2s_stop(struct dw_i2s_dev *dev,
  
  	if (!dev->active) {
  		i2s_write_reg(dev->i2s_base, CER, 0);
@@ -284897,7 +284916,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  
  	if (dev->is_jh7110) {
  		struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-@@ -243,22 +277,52 @@ static int dw_i2s_startup(struct snd_pcm_substream *substream,
+@@ -244,22 +278,52 @@ static int dw_i2s_startup(struct snd_pcm_substream *substream,
  	return 0;
  }
  
@@ -284952,7 +284971,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		} else {
  			i2s_write_reg(dev->i2s_base, RCR(ch_reg),
  				      dev->xfer_resolution);
-@@ -266,9 +330,11 @@ static void dw_i2s_config(struct dw_i2s_dev *dev, int stream)
+@@ -267,9 +331,11 @@ static void dw_i2s_config(struct dw_i2s_dev *dev, int stream)
  				      dev->fifo_th - 1);
  			i2s_write_reg(dev->i2s_base, RER(ch_reg), RER_RXCHEN |
  				      dev->tdm_mask << RER_RXSLOT_SHIFT);
@@ -284965,7 +284984,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  }
  
  static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
-@@ -276,24 +342,32 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
+@@ -277,24 +343,32 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
  {
  	struct dw_i2s_dev *dev = snd_soc_dai_get_drvdata(dai);
  	struct i2s_clk_config_data *config = &dev->config;
@@ -285001,7 +285020,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		dev->xfer_resolution = 0x05;
  		break;
  
-@@ -314,17 +388,37 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
+@@ -315,17 +389,37 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
  	case TWO_CHANNEL_SUPPORT:
  		break;
  	default:
@@ -285042,7 +285061,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		if (dev->i2s_clk_cfg) {
  			ret = dev->i2s_clk_cfg(config);
  			if (ret < 0) {
-@@ -332,8 +426,7 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
+@@ -333,8 +427,7 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
  				return ret;
  			}
  		} else {
@@ -285052,7 +285071,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  
  			ret = clk_set_rate(dev->clk, bitclk);
  			if (ret) {
-@@ -342,6 +435,8 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
+@@ -343,6 +436,8 @@ static int dw_i2s_hw_params(struct snd_pcm_substream *substream,
  				return ret;
  			}
  		}
@@ -285061,7 +285080,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  	}
  	return 0;
  }
-@@ -373,9 +468,12 @@ static int dw_i2s_trigger(struct snd_pcm_substream *substream,
+@@ -374,9 +469,12 @@ static int dw_i2s_trigger(struct snd_pcm_substream *substream,
  		i2s_start(dev, substream);
  		break;
  
@@ -285075,7 +285094,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		dev->active--;
  		i2s_stop(dev, substream);
  		break;
-@@ -459,6 +557,18 @@ static int dw_i2s_set_tdm_slot(struct snd_soc_dai *cpu_dai,	unsigned int tx_mask
+@@ -460,6 +558,18 @@ static int dw_i2s_set_tdm_slot(struct snd_soc_dai *cpu_dai,	unsigned int tx_mask
  	return 0;
  }
  
@@ -285094,7 +285113,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  static int dw_i2s_dai_probe(struct snd_soc_dai *dai)
  {
  	struct dw_i2s_dev *dev = snd_soc_dai_get_drvdata(dai);
-@@ -470,11 +580,13 @@ static int dw_i2s_dai_probe(struct snd_soc_dai *dai)
+@@ -471,11 +581,13 @@ static int dw_i2s_dai_probe(struct snd_soc_dai *dai)
  static const struct snd_soc_dai_ops dw_i2s_dai_ops = {
  	.probe		= dw_i2s_dai_probe,
  	.startup	= dw_i2s_startup,
@@ -285108,7 +285127,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  };
  
  #ifdef CONFIG_PM
-@@ -605,7 +717,7 @@ static int dw_configure_dai(struct dw_i2s_dev *dev,
+@@ -606,7 +718,7 @@ static int dw_configure_dai(struct dw_i2s_dev *dev,
  			idx = 1;
  		dw_i2s_dai->playback.channels_min = MIN_CHANNEL_NUM;
  		dw_i2s_dai->playback.channels_max =
@@ -285117,7 +285136,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		dw_i2s_dai->playback.formats = formats[idx];
  		dw_i2s_dai->playback.rates = rates;
  	}
-@@ -619,7 +731,7 @@ static int dw_configure_dai(struct dw_i2s_dev *dev,
+@@ -620,7 +732,7 @@ static int dw_configure_dai(struct dw_i2s_dev *dev,
  			idx = 1;
  		dw_i2s_dai->capture.channels_min = MIN_CHANNEL_NUM;
  		dw_i2s_dai->capture.channels_max =
@@ -285126,7 +285145,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		dw_i2s_dai->capture.formats = formats[idx];
  		dw_i2s_dai->capture.rates = rates;
  	}
-@@ -680,8 +792,8 @@ static int dw_configure_dai_by_pd(struct dw_i2s_dev *dev,
+@@ -681,8 +793,8 @@ static int dw_configure_dai_by_pd(struct dw_i2s_dev *dev,
  		dev->capture_dma_data.pd.data = pdata->capture_dma_data;
  		dev->play_dma_data.pd.addr = res->start + I2S_TXDMA;
  		dev->capture_dma_data.pd.addr = res->start + I2S_RXDMA;
@@ -285137,7 +285156,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  		dev->play_dma_data.pd.addr_width = bus_widths[idx];
  		dev->capture_dma_data.pd.addr_width = bus_widths[idx];
  		dev->play_dma_data.pd.filter = pdata->filter;
-@@ -701,7 +813,7 @@ static int dw_configure_dai_by_dt(struct dw_i2s_dev *dev,
+@@ -702,7 +814,7 @@ static int dw_configure_dai_by_dt(struct dw_i2s_dev *dev,
  	u32 idx2;
  	int ret;
  
@@ -285146,7 +285165,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  	if (ret < 0)
  		return ret;
  
-@@ -712,7 +824,10 @@ static int dw_configure_dai_by_dt(struct dw_i2s_dev *dev,
+@@ -713,7 +825,10 @@ static int dw_configure_dai_by_dt(struct dw_i2s_dev *dev,
  		dev->play_dma_data.dt.addr = res->start + I2S_TXDMA;
  		dev->play_dma_data.dt.fifo_size = fifo_depth *
  			(fifo_width[idx2]) >> 8;
@@ -285158,7 +285177,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  	}
  	if (COMP1_RX_ENABLED(comp1)) {
  		idx2 = COMP2_RX_WORDSIZE_0(comp2);
-@@ -721,9 +836,14 @@ static int dw_configure_dai_by_dt(struct dw_i2s_dev *dev,
+@@ -722,9 +837,14 @@ static int dw_configure_dai_by_dt(struct dw_i2s_dev *dev,
  		dev->capture_dma_data.dt.addr = res->start + I2S_RXDMA;
  		dev->capture_dma_data.dt.fifo_size = fifo_depth *
  			(fifo_width[idx2] >> 8);
@@ -285174,7 +285193,7 @@ diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
  	return 0;
  
  }
-@@ -967,6 +1087,8 @@ static int dw_i2s_probe(struct platform_device *pdev)
+@@ -971,6 +1091,8 @@ static int dw_i2s_probe(struct platform_device *pdev)
  		}
  	}
  
@@ -285660,7 +285679,7 @@ diff --git a/sound/usb/card.c b/sound/usb/card.c
 diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
 --- a/sound/usb/quirks.c
 +++ b/sound/usb/quirks.c
-@@ -2403,6 +2403,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+@@ -2409,6 +2409,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
  		   QUIRK_FLAG_ALIGN_TRANSFER),
  	DEVICE_FLG(0x534d, 0x2109, /* MacroSilicon MS2109 */
  		   QUIRK_FLAG_ALIGN_TRANSFER),
