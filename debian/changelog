@@ -1,3 +1,11 @@
+linux (1:6.12.119-1+rpt1) bookworm; urgency=medium
+
+  * Raspberry Pi OS release
+  * Update Raspberry Pi patch
+  * Linux commit: 8f5f2e15840330091c7116b2ef9454108d4bc423
+
+ -- Serge Schneider <serge@raspberrypi.com>  Fri, 27 Nov 2026 13:40:44 +0000
+
 linux (1:6.12.115-1+rpt1) bookworm; urgency=medium
 
   * Raspberry Pi OS release
