@@ -1,3 +1,14 @@
+linux (1:6.18.65-1+rpt1) trixie; urgency=medium
+
+  * Raspberry Pi OS release
+  * d/patches: refresh tools-perf-install-python-bindings for 6.18.65
+  * d/patches: export lock_vma_under_rcu right after its definition
+  * Update Raspberry Pi patch
+  * Update debian/config
+  * Linux commit: 5eafcb4f0fe5b158f2c91895d337cbe93bc55cdb
+
+ -- Serge Schneider <serge@raspberrypi.com>  Fri, 27 Nov 2026 13:40:03 +0000
+
 linux (1:6.18.60-1+rpt1) trixie; urgency=medium
 
   * Raspberry Pi OS release
